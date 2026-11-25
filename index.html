@@ -694,6 +694,7 @@ let currentPath = "";
 let allData = {};
 let descSuggestions = []; // Array of strings format "Name (Father - Village)"
 let firstAppCustomerMap = {}; // Maps lowerCase format or structural layout text -> FirstApp Customer Key
+let firstAppCustomerDetailsById = {}; // Maps FirstApp Customer Key -> { name, father, village, fullLabel }
 let syncReportMasterData = []; // Global holder for data sync records
 let lastSelectedDate = ""; 
 let currentListener = null;
@@ -758,14 +759,20 @@ function resolveCustomerLookupKey(rawName) {
   if (cleanName.includes(" (") && cleanName.endsWith(")")) {
     return lookupKey;
   }
-  const foundSug = descSuggestions.find(s => s.toLowerCase().startsWith(lookupKey + " (") || s.toLowerCase() === lookupKey);
-  if (foundSug) {
-    return foundSug.toLowerCase().trim();
+  // Prefer a customer with an actual village over "No Village" when duplicate names exist
+  const matchingSugs = descSuggestions.filter(s => s.toLowerCase().startsWith(lookupKey + " ("));
+  if (matchingSugs.length > 0) {
+    const validVillageSug = matchingSugs.find(s => !s.toLowerCase().includes("no village)"));
+    return (validVillageSug || matchingSugs[0]).toLowerCase().trim();
+  }
+  const exactSug = descSuggestions.find(s => s.toLowerCase() === lookupKey);
+  if (exactSug) {
+    return exactSug.toLowerCase().trim();
   }
   return lookupKey;
 }
 
-// SMART LATEST SEASON RESOLVER: Finds the newest created season/account node in App-1 regardless of naming format
+// SMART LATEST SEASON RESOLVER: Handles 2-digit years (e.g. "25-11-26"), 4-digit years (e.g. "6-5-2026 tk"), and chronological push keys
 function getLatestSeasonAccountId(accSnap) {
   let targetAccountId = "default";
   if (!accSnap || !accSnap.exists()) return targetAccountId;
@@ -800,19 +807,21 @@ function getLatestSeasonAccountId(accSnap) {
       maxCreatedNodeKey = nodeKey;
     }
 
-    // 3. Parse DD-MM-YYYY or YYYY-MM-DD inside season/account name (e.g., "8-5-2026 - Season" or "2026-10-15")
-    const partDate = nodeName.split(" - ")[0].trim();
-    const dmyMatch = partDate.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
-    const ymdMatch = partDate.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    // 3. Parse DD-MM-YY, DD-MM-YYYY, or YYYY-MM-DD inside season/account name (e.g., "25-11-26" or "6-5-2026 tk")
+    const partDate = nodeName.split(" ")[0].trim();
+    const dmyMatch = partDate.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})$/) || nodeName.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})/);
+    const ymdMatch = nodeName.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
 
     let parsedTime = 0;
-    if (dmyMatch) {
-      parsedTime = new Date(parseInt(dmyMatch[3]), parseInt(dmyMatch[2]) - 1, parseInt(dmyMatch[1])).getTime();
-    } else if (ymdMatch) {
+    if (ymdMatch) {
       parsedTime = new Date(parseInt(ymdMatch[1]), parseInt(ymdMatch[2]) - 1, parseInt(ymdMatch[3])).getTime();
+    } else if (dmyMatch) {
+      let yr = parseInt(dmyMatch[3]);
+      if (yr < 100) yr += 2000; // Convert 2-digit year "26" -> 2026
+      parsedTime = new Date(yr, parseInt(dmyMatch[2]) - 1, parseInt(dmyMatch[1])).getTime();
     }
 
-    if (parsedTime > maxDateTime) {
+    if (parsedTime >= maxDateTime && parsedTime > 0) {
       maxDateTime = parsedTime;
       maxDateNodeKey = nodeKey;
     }
@@ -839,11 +848,11 @@ function getLatestSeasonAccountId(accSnap) {
   return targetAccountId;
 }
 
-// ULTIMATE ROUTING ENGINE: Always routes new entries into the latest created season/account node in App-1
-function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitKey = null, app2EntryId = null, explicitAccountId = null) {
+// ULTIMATE ROUTING ENGINE: Always routes entries into the latest created season/account node in App-1
+function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitKey = null, app2EntryId = null, explicitAccountId = null, forcedFirstAppId = null) {
   const matchKey = resolveCustomerLookupKey(lookupKey);
-  if (firstAppCustomerMap[matchKey]) {
-    const firstAppId = firstAppCustomerMap[matchKey];
+  const firstAppId = forcedFirstAppId || secondAppData.firstAppId || firstAppCustomerMap[matchKey];
+  if (firstAppId) {
     const sourceLabel = currentPath === "bankKhata" ? "🏦 बैंक खाता" : "🧾 खर्चा खाता";
 
     const firstAppData = {
@@ -862,16 +871,23 @@ function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitK
     if (app2EntryId) {
       firstAppData.app2Id = app2EntryId;
     }
-
-    // If updating an existing App-1 entry whose exact account node is already known, update it directly in-place
-    if (explicitKey && explicitAccountId) {
-      firstAppDb.ref(`ledgers/${firstAppId}/${explicitAccountId}/${explicitKey}`).update(firstAppData);
-      return;
-    }
     
-    // Live full snap read from customer accounts/seasons
+    // Live full snap read from customer accounts/seasons to find the true latest season
     firstAppDb.ref(`accounts/${firstAppId}`).once("value").then(accSnap => {
       let targetAccountId = getLatestSeasonAccountId(accSnap);
+
+      const writeToLatestSeason = (finalTargetAccId) => {
+        const pathTarget = `ledgers/${firstAppId}/${finalTargetAccId}`;
+        if (explicitKey && explicitAccountId && explicitAccountId !== finalTargetAccId) {
+          // Entry was previously in an old season — move it cleanly to the new season
+          firstAppDb.ref(`ledgers/${firstAppId}/${explicitAccountId}/${explicitKey}`).remove();
+          firstAppDb.ref(`${pathTarget}/${explicitKey}`).set(firstAppData);
+        } else if (explicitKey) {
+          firstAppDb.ref(`${pathTarget}/${explicitKey}`).update(firstAppData);
+        } else {
+          firstAppDb.ref(pathTarget).push(firstAppData);
+        }
+      };
       
       // Fallback check: If accounts/{firstAppId} is empty, also inspect existing ledgers/{firstAppId} season keys
       if (targetAccountId === "default") {
@@ -887,32 +903,22 @@ function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitK
               targetAccountId = latestLedgerSeason;
             }
           }
-          const pathTarget = `ledgers/${firstAppId}/${targetAccountId}`;
-          if (explicitKey) {
-            firstAppDb.ref(`${pathTarget}/${explicitKey}`).update(firstAppData);
-          } else {
-            firstAppDb.ref(pathTarget).push(firstAppData);
-          }
+          writeToLatestSeason(targetAccountId);
         });
         return;
       }
 
-      const pathTarget = `ledgers/${firstAppId}/${targetAccountId}`;
-      if (explicitKey) {
-        firstAppDb.ref(`${pathTarget}/${explicitKey}`).update(firstAppData);
-      } else {
-        firstAppDb.ref(pathTarget).push(firstAppData);
-      }
+      writeToLatestSeason(targetAccountId);
     });
   }
 }
 
 // Looks up matching entry across all potential account paths inside First App and DELETES only that single entry cleanly
-function syncDeleteToFirstApp(customerName, secondAppData, entryId = null) {
+function syncDeleteToFirstApp(customerName, secondAppData, entryId = null, forcedFirstAppId = null) {
   const lookupKey = resolveCustomerLookupKey(customerName);
+  const firstAppId = forcedFirstAppId || (secondAppData && secondAppData.firstAppId) || firstAppCustomerMap[lookupKey];
   
-  if (firstAppCustomerMap[lookupKey]) {
-    const firstAppId = firstAppCustomerMap[lookupKey];
+  if (firstAppId) {
     const sourceLabel = currentPath === "bankKhata" ? "🏦 बैंक खाता" : "🧾 खर्चा खाता";
     
     firstAppDb.ref(`ledgers/${firstAppId}`).once("value").then(snap => {
@@ -1030,13 +1036,21 @@ function closePopup(){
   document.getElementById("popupForm").style.display = "none";
 }
 
-// INTER-APP SAVE SYNC LOGIC (Saves clear typed text cleanly with unique entry ID)
+// INTER-APP SAVE SYNC LOGIC (Saves clear typed text cleanly with unique entry ID & exact customer village/ID)
 function saveNew(){
   let typedName = document.getElementById("desc").value.trim();
   let lookupKey = resolveCustomerLookupKey(typedName);
+  let matchedFirstAppId = firstAppCustomerMap[lookupKey] || "";
+  let selectedVillage = "";
   
   if (typedName.includes(" (") && typedName.endsWith(")")) {
+      const part = typedName.split(" - ");
+      if (part.length > 1) {
+          selectedVillage = part[part.length - 1].replace(")", "").trim();
+      }
       typedName = typedName.split(" (")[0].trim();
+  } else if (matchedFirstAppId && firstAppCustomerDetailsById[matchedFirstAppId]) {
+      selectedVillage = firstAppCustomerDetailsById[matchedFirstAppId].village || "";
   }
   
   lastSelectedDate = document.getElementById("date").value;
@@ -1048,12 +1062,14 @@ function saveNew(){
     desc: typedName,
     credit: Number(document.getElementById("credit").value),
     debit: Number(document.getElementById("debit").value),
-    timestamp: Date.now()
+    timestamp: Date.now(),
+    firstAppId: matchedFirstAppId,
+    village: selectedVillage
   };
   if(!data.desc) return alert("विवरण दर्ज करें!");
   
   newEntryRef.set(data);
-  syncDataToFirstAppWithTargetRouting(lookupKey, data, null, uniqueEntryId);
+  syncDataToFirstAppWithTargetRouting(lookupKey, data, null, uniqueEntryId, null, matchedFirstAppId);
 
   // ADDED FEATURE: Manual inputs instantly populated into standard local datalist suggestion arrays
   if (typedName && !descSuggestions.some(s => s.toLowerCase() === typedName.toLowerCase() || s.toLowerCase().startsWith(typedName.toLowerCase() + " ("))) {
@@ -1086,6 +1102,7 @@ function loadFirstAppSuggestions() {
     firstAppDb.ref("customers").on("value", snap => {
         masterFirstAppSuggestions = [];
         firstAppCustomerMap = {};
+        firstAppCustomerDetailsById = {};
         snap.forEach(child => {
             let cust = child.val();
             if(cust && cust.name) {
@@ -1096,12 +1113,26 @@ function loadFirstAppSuggestions() {
                 let uniqueString = `${name} (${father} - ${village})`;
                 masterFirstAppSuggestions.push(uniqueString);
                 
-                // Lowecase format layout parameters mapped safely for exact key tracking
+                firstAppCustomerDetailsById[child.key] = {
+                    name: name,
+                    father: father,
+                    village: village,
+                    fullLabel: uniqueString
+                };
+                
+                // Lowercase format layout parameters mapped safely for exact key tracking
                 firstAppCustomerMap[uniqueString.toLowerCase().trim()] = child.key;
-                firstAppCustomerMap[name.toLowerCase().trim()] = child.key;
+                // Only map plain name if not already mapped to a customer with a valid village
+                const plainKey = name.toLowerCase().trim();
+                if (!firstAppCustomerMap[plainKey] || village !== "No Village") {
+                    firstAppCustomerMap[plainKey] = child.key;
+                }
             }
         });
         mergeAllAppSuggestions();
+        if (currentPath) {
+            renderTable();
+        }
     });
 }
 
@@ -1165,7 +1196,7 @@ function deleteEntry(id) {
         });
     } catch(err) { console.log("Logging exception handler caught:", err); }
 
-    syncDeleteToFirstApp(entry.desc, entry, id);
+    syncDeleteToFirstApp(entry.desc, entry, id, entry.firstAppId || null);
     db.ref(`${currentPath}/${id}`).remove();
   }
 }
@@ -1208,13 +1239,20 @@ function renderTable(){
     td += e.debit;
 
     let displayName = e.desc;
-    let subtitleVillage = "";
+    let subtitleVillage = e.village || "";
     
-    const matchedSug = descSuggestions.find(s => s.toLowerCase().startsWith(e.desc.toLowerCase() + " ("));
-    if (matchedSug) {
-       const part = matchedSug.split(" - ");
-       if (part.length > 1) {
-          subtitleVillage = part[part.length - 1].replace(")", "").trim();
+    if (!subtitleVillage && e.firstAppId && firstAppCustomerDetailsById[e.firstAppId]) {
+       subtitleVillage = firstAppCustomerDetailsById[e.firstAppId].village;
+    }
+
+    if (!subtitleVillage) {
+       const matchedSugs = descSuggestions.filter(s => s.toLowerCase().startsWith(e.desc.toLowerCase() + " ("));
+       const bestSug = matchedSugs.find(s => !s.toLowerCase().includes("no village)")) || matchedSugs[0];
+       if (bestSug) {
+          const part = bestSug.split(" - ");
+          if (part.length > 1) {
+             subtitleVillage = part[part.length - 1].replace(")", "").trim();
+          }
        }
     }
 
@@ -1346,15 +1384,26 @@ function editEntry(id) {
     desc: entry.desc || "",
     credit: Number(entry.credit || 0),
     debit: Number(entry.debit || 0),
-    timestamp: entry.timestamp || 0
+    timestamp: entry.timestamp || 0,
+    firstAppId: entry.firstAppId || "",
+    village: entry.village || ""
   };
 
   document.getElementById("popupForm").style.display = "flex";
   document.getElementById("popupTitle").innerText = "एंट्री सुधारें";
   document.getElementById("date").value = oldEntry.date;
   
-  const matchedSug = descSuggestions.find(s => s.toLowerCase().startsWith(oldEntry.desc.toLowerCase() + " ("));
-  document.getElementById("desc").value = matchedSug ? matchedSug : oldEntry.desc;
+  let initialDisplay = oldEntry.desc;
+  if (oldEntry.firstAppId && firstAppCustomerDetailsById[oldEntry.firstAppId]) {
+    initialDisplay = firstAppCustomerDetailsById[oldEntry.firstAppId].fullLabel;
+  } else {
+    const matchedSugs = descSuggestions.filter(s => s.toLowerCase().startsWith(oldEntry.desc.toLowerCase() + " ("));
+    const bestSug = (oldEntry.village ? matchedSugs.find(s => s.toLowerCase().includes(oldEntry.village.toLowerCase())) : null)
+      || matchedSugs.find(s => !s.toLowerCase().includes("no village)"))
+      || matchedSugs[0];
+    if (bestSug) initialDisplay = bestSug;
+  }
+  document.getElementById("desc").value = initialDisplay;
   
   document.getElementById("credit").value = oldEntry.credit;
   document.getElementById("debit").value = oldEntry.debit;
@@ -1363,12 +1412,25 @@ function editEntry(id) {
   const saveBtn = document.getElementById("saveButton");
   saveBtn.innerText = "💾 अपडेट करें";
   saveBtn.onclick = () => {
-    let updatedName = document.getElementById("desc").value.trim();
-    let lookupKey = resolveCustomerLookupKey(updatedName);
-    const oldLookupKey = resolveCustomerLookupKey(oldEntry.desc);
+    let rawInput = document.getElementById("desc").value.trim();
+    let updatedName = rawInput;
+    let lookupKey = resolveCustomerLookupKey(rawInput);
+    let selectedVillage = "";
     
-    if (updatedName.includes(" (") && updatedName.endsWith(")")) {
-        updatedName = updatedName.split(" (")[0].trim();
+    if (rawInput.includes(" (") && rawInput.endsWith(")")) {
+        const part = rawInput.split(" - ");
+        if (part.length > 1) {
+            selectedVillage = part[part.length - 1].replace(")", "").trim();
+        }
+        updatedName = rawInput.split(" (")[0].trim();
+    }
+
+    const oldLookupKey = resolveCustomerLookupKey(oldEntry.desc);
+    const oldFirstAppId = oldEntry.firstAppId || firstAppCustomerMap[oldLookupKey] || null;
+    const newFirstAppId = firstAppCustomerMap[lookupKey] || (updatedName.toLowerCase() === oldEntry.desc.toLowerCase() ? oldFirstAppId : null);
+
+    if (!selectedVillage && newFirstAppId && firstAppCustomerDetailsById[newFirstAppId]) {
+        selectedVillage = firstAppCustomerDetailsById[newFirstAppId].village || "";
     }
 
     const updated = {
@@ -1376,7 +1438,9 @@ function editEntry(id) {
       desc: updatedName,
       credit: Number(document.getElementById("credit").value),
       debit: Number(document.getElementById("debit").value),
-      timestamp: oldEntry.timestamp || Date.now()
+      timestamp: oldEntry.timestamp || Date.now(),
+      firstAppId: newFirstAppId || "",
+      village: selectedVillage
     };
     if(!updated.desc) return alert("विवरण दर्ज करें!");
     
@@ -1404,15 +1468,12 @@ function editEntry(id) {
         });
     } catch(err) { console.log("Logging runtime catch exception handled:", err); }
 
-    const oldFirstAppId = firstAppCustomerMap[oldLookupKey] || null;
-    const newFirstAppId = firstAppCustomerMap[lookupKey] || null;
-
-    // If customer name was changed to a different customer, remove from old App-1 customer & push to new App-1 customer
+    // If customer name/village was changed to a different customer, remove from old App-1 customer & push to new App-1 customer
     if (oldFirstAppId && oldFirstAppId !== newFirstAppId) {
-      syncDeleteToFirstApp(oldEntry.desc, oldEntry, id);
+      syncDeleteToFirstApp(oldEntry.desc, oldEntry, id, oldFirstAppId);
       db.ref(`${currentPath}/${id}`).update(updated).then(() => {
         if (newFirstAppId) {
-          syncDataToFirstAppWithTargetRouting(lookupKey, updated, null, id);
+          syncDataToFirstAppWithTargetRouting(lookupKey, updated, null, id, null, newFirstAppId);
         }
         closePopup();
       });
@@ -1484,7 +1545,7 @@ function editEntry(id) {
         }
         
         db.ref(`${currentPath}/${id}`).update(updated).then(() => {
-          syncDataToFirstAppWithTargetRouting(lookupKey, updated, matchedFirstAppKey, id, matchedAccountId);
+          syncDataToFirstAppWithTargetRouting(lookupKey, updated, matchedFirstAppKey, id, matchedAccountId, newFirstAppId);
           closePopup();
         });
       });
@@ -1770,12 +1831,8 @@ function renderSyncReportShell() {
   let syncedCount = 0;
   
   syncReportMasterData.forEach(e => {
-    let matchKey = e.desc.toLowerCase().trim();
-    const foundSug = descSuggestions.find(s => s.toLowerCase().startsWith(e.desc.toLowerCase() + " (") || s.toLowerCase() === e.desc.toLowerCase());
-    if (foundSug) {
-        matchKey = foundSug.toLowerCase().trim();
-    }
-    if (firstAppCustomerMap[matchKey]) syncedCount++;
+    let matchKey = resolveCustomerLookupKey(e.desc);
+    if (e.firstAppId || firstAppCustomerMap[matchKey]) syncedCount++;
     else pendingCount++;
   });
 
@@ -1838,12 +1895,8 @@ function filterSyncTableBody() {
   
   let rowsHtml = "";
   syncReportMasterData.forEach(e => {
-    let matchKey = e.desc.toLowerCase().trim();
-    const foundSug = descSuggestions.find(s => s.toLowerCase().startsWith(e.desc.toLowerCase() + " (") || s.toLowerCase() === e.desc.toLowerCase());
-    if (foundSug) {
-        matchKey = foundSug.toLowerCase().trim();
-    }
-    const isSynced = firstAppCustomerMap[matchKey] ? true : false;
+    let matchKey = resolveCustomerLookupKey(e.desc);
+    const isSynced = (e.firstAppId || firstAppCustomerMap[matchKey]) ? true : false;
     
     if (filterVal === "sent" && !isSynced) return;
     if (filterVal === "pending" && isSynced) return;
@@ -1853,11 +1906,17 @@ function filterSyncTableBody() {
       : `<span style="color: #f44336; font-weight: bold; font-size:11px;"><i class="fas fa-exclamation-triangle"></i> Pending</span>`;
       
     let displayName = e.desc;
-    let subtitleVillage = "";
-    if (foundSug) {
-       const part = foundSug.split(" - ");
-       if (part.length > 1) {
-          subtitleVillage = part[part.length - 1].replace(")", "").trim();
+    let subtitleVillage = e.village || "";
+    if (!subtitleVillage && e.firstAppId && firstAppCustomerDetailsById[e.firstAppId]) {
+       subtitleVillage = firstAppCustomerDetailsById[e.firstAppId].village;
+    }
+    if (!subtitleVillage) {
+       const foundSug = descSuggestions.find(s => s.toLowerCase().startsWith(e.desc.toLowerCase() + " (") || s.toLowerCase() === e.desc.toLowerCase());
+       if (foundSug) {
+          const part = foundSug.split(" - ");
+          if (part.length > 1) {
+             subtitleVillage = part[part.length - 1].replace(")", "").trim();
+          }
        }
     }
 
