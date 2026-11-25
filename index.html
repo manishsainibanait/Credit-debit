@@ -765,7 +765,81 @@ function resolveCustomerLookupKey(rawName) {
   return lookupKey;
 }
 
-// ULTIMATE ROUTING ENGINE: Live parse date strings to route into true latest chronological account calendar target node
+// SMART LATEST SEASON RESOLVER: Finds the newest created season/account node in App-1 regardless of naming format
+function getLatestSeasonAccountId(accSnap) {
+  let targetAccountId = "default";
+  if (!accSnap || !accSnap.exists()) return targetAccountId;
+
+  let activeNodeKey = null;
+  let maxDateTime = 0;
+  let maxDateNodeKey = null;
+  let maxCreatedTime = 0;
+  let maxCreatedNodeKey = null;
+  let maxYearScore = 0;
+  let maxYearNodeKey = null;
+  let lastDynamicKey = null;
+
+  accSnap.forEach(childSnap => {
+    const nodeKey = childSnap.key;
+    const val = childSnap.val() || {};
+    const nodeName = String(val.name || val.season || val.title || "").trim();
+
+    if (nodeKey !== "default") {
+      lastDynamicKey = nodeKey; // Firebase push keys are naturally chronological (newest is last)
+    }
+
+    // 1. Check if App-1 explicitly flagged a season as active/current
+    if (val.isActive === true || val.active === true || val.current === true) {
+      activeNodeKey = nodeKey;
+    }
+
+    // 2. Check explicit creation timestamp if stored on the season/account node
+    const createdTs = Number(val.createdAt || val.timestamp || val.updatedAt || 0);
+    if (createdTs > maxCreatedTime) {
+      maxCreatedTime = createdTs;
+      maxCreatedNodeKey = nodeKey;
+    }
+
+    // 3. Parse DD-MM-YYYY or YYYY-MM-DD inside season/account name (e.g., "8-5-2026 - Season" or "2026-10-15")
+    const partDate = nodeName.split(" - ")[0].trim();
+    const dmyMatch = partDate.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+    const ymdMatch = partDate.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+
+    let parsedTime = 0;
+    if (dmyMatch) {
+      parsedTime = new Date(parseInt(dmyMatch[3]), parseInt(dmyMatch[2]) - 1, parseInt(dmyMatch[1])).getTime();
+    } else if (ymdMatch) {
+      parsedTime = new Date(parseInt(ymdMatch[1]), parseInt(ymdMatch[2]) - 1, parseInt(ymdMatch[3])).getTime();
+    }
+
+    if (parsedTime > maxDateTime) {
+      maxDateTime = parsedTime;
+      maxDateNodeKey = nodeKey;
+    }
+
+    // 4. Parse text-based season names like "Kharif 2026", "Rabi 2026-27", "Season 2"
+    const yearMatches = nodeName.match(/20\d{2}/g);
+    if (yearMatches && yearMatches.length > 0) {
+      const highestYear = Math.max(...yearMatches.map(Number));
+      const seasonBoost = /kharif|धान|सावनी/i.test(nodeName) ? 0.6 : (/rabi|गेहूं|हाड़ी/i.test(nodeName) ? 0.3 : 0.1);
+      const score = highestYear + seasonBoost;
+      if (score >= maxYearScore) {
+        maxYearScore = score;
+        maxYearNodeKey = nodeKey;
+      }
+    }
+  });
+
+  if (activeNodeKey) return activeNodeKey;
+  if (maxDateNodeKey) return maxDateNodeKey;
+  if (maxCreatedNodeKey) return maxCreatedNodeKey;
+  if (maxYearNodeKey) return maxYearNodeKey;
+  if (lastDynamicKey) return lastDynamicKey;
+
+  return targetAccountId;
+}
+
+// ULTIMATE ROUTING ENGINE: Always routes new entries into the latest created season/account node in App-1
 function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitKey = null, app2EntryId = null, explicitAccountId = null) {
   const matchKey = resolveCustomerLookupKey(lookupKey);
   if (firstAppCustomerMap[matchKey]) {
@@ -795,41 +869,35 @@ function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitK
       return;
     }
     
-    // Live full snap read
+    // Live full snap read from customer accounts/seasons
     firstAppDb.ref(`accounts/${firstAppId}`).once("value").then(accSnap => {
-      let targetAccountId = "default"; // Standard Fallback Rule
+      let targetAccountId = getLatestSeasonAccountId(accSnap);
       
-      if (accSnap.exists()) {
-        let maxTime = 0;
-        
-        accSnap.forEach(childSnap => {
-          let nodeName = childSnap.val().name || "";
-          let nodeKey = childSnap.key;
-          
-          // Fallback parsing engine rules
-          let partDate = nodeName.split(" - ")[0].trim(); // Extract date string segment (e.g. "8-5-2026")
-          let match = partDate.match(/^(\d+)-(\d+)-(\d+)$/);
-          
-          if (match) {
-            let day = parseInt(match[1]);
-            let month = parseInt(match[2]) - 1;
-            let year = parseInt(match[3]);
-            let parsedTime = new Date(year, month, day).getTime();
-            
-            if (parsedTime > maxTime) {
-              maxTime = parsedTime;
-              targetAccountId = nodeKey; // Strict dynamic routing to the newest structural account time node
+      // Fallback check: If accounts/{firstAppId} is empty, also inspect existing ledgers/{firstAppId} season keys
+      if (targetAccountId === "default") {
+        firstAppDb.ref(`ledgers/${firstAppId}`).once("value").then(ledgerSnap => {
+          if (ledgerSnap.exists()) {
+            let latestLedgerSeason = "default";
+            ledgerSnap.forEach(sNode => {
+              if (sNode.key !== "default") {
+                latestLedgerSeason = sNode.key;
+              }
+            });
+            if (latestLedgerSeason !== "default") {
+              targetAccountId = latestLedgerSeason;
             }
-          } else if (nodeKey !== "default" && maxTime === 0) {
-            // Safe routing to dynamic tree paths over old static defaults
-            targetAccountId = nodeKey;
+          }
+          const pathTarget = `ledgers/${firstAppId}/${targetAccountId}`;
+          if (explicitKey) {
+            firstAppDb.ref(`${pathTarget}/${explicitKey}`).update(firstAppData);
+          } else {
+            firstAppDb.ref(pathTarget).push(firstAppData);
           }
         });
+        return;
       }
-      
-      // FIXED: Accounts snap exist na ho tab bhi process automatic bypass "default" node par save karega
-      const pathTarget = `ledgers/${firstAppId}/${targetAccountId}`;
 
+      const pathTarget = `ledgers/${firstAppId}/${targetAccountId}`;
       if (explicitKey) {
         firstAppDb.ref(`${pathTarget}/${explicitKey}`).update(firstAppData);
       } else {
