@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#512da8">
+  <meta name="theme-color" content="#041926">
 
   <script>
   if ('serviceWorker' in navigator) {
@@ -21,6 +21,8 @@ function applyZoom(){
 @media print{
 body{
 margin:0;
+background:#ffffff !important;
+color:#000000 !important;
 }
 
 table{
@@ -41,37 +43,39 @@ margin:5mm;
 .combined-scroll-wrapper {
   width: 100%;
   margin-bottom: 15px;
-  background: #fff;
+  background: rgba(6, 26, 40, 0.9);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
 }
 
 .combined-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
-  table-layout: fixed; /* Added: Mandatory fixed layout */
-  word-break: break-word; /* Added: Wrap long names */
+  table-layout: fixed;
+  word-break: break-word;
 }
 
-/* Set specific column widths for a clean mobile layout */
-.combined-table th:nth-child(1), .combined-table td:nth-child(1) { width: 15%; } /* Date */
-.combined-table th:nth-child(2), .combined-table td:nth-child(2) { width: 35%; text-align: left; } /* Name */
-.combined-table th:nth-child(3), .combined-table td:nth-child(3) { width: 14%; } /* Type */
-.combined-table th:nth-child(4), .combined-table td:nth-child(4) { width: 18%; } /* Credit */
-.combined-table th:nth-child(5), .combined-table td:nth-child(5) { width: 18%; } /* Debit */
+.combined-table th:nth-child(1), .combined-table td:nth-child(1) { width: 15%; }
+.combined-table th:nth-child(2), .combined-table td:nth-child(2) { width: 35%; text-align: left; }
+.combined-table th:nth-child(3), .combined-table td:nth-child(3) { width: 14%; }
+.combined-table th:nth-child(4), .combined-table td:nth-child(4) { width: 18%; }
+.combined-table th:nth-child(5), .combined-table td:nth-child(5) { width: 18%; }
 
 .combined-table th, .combined-table td {
   padding: 8px 4px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(0, 229, 255, 0.25);
 }
 
 /* TASK 3: Balance Box Styling */
 .summary-container {
-    background: #fff;
+    background: rgba(8, 32, 49, 0.92);
     border: 2px solid var(--primary);
     border-radius: 12px;
     padding: 15px;
     margin-bottom: 15px;
     box-shadow: var(--card-shadow);
+    color: #e8fbff;
 }
 .summary-row {
     display: flex;
@@ -80,12 +84,12 @@ margin:5mm;
     font-size: 14px;
 }
 .final-balance-row {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid rgba(0, 229, 255, 0.3);
     margin-top: 10px;
     padding-top: 10px;
     font-weight: bold;
     font-size: 18px;
-    color: var(--success);
+    color: #69f0ae;
 }
 
 /* FIX: Premium Responsive Layout Styling for Sync Monitor Report Table */
@@ -97,61 +101,66 @@ margin:5mm;
 }
 .sync-report-table th, .sync-report-table td {
   padding: 10px 5px !important;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(0, 229, 255, 0.25);
   text-align: center;
   vertical-align: middle;
   word-break: break-word;
 }
 .sync-report-table th {
-  background: #f8f9fa;
+  background: rgba(0, 229, 255, 0.14);
+  color: #7ef9ff;
   font-weight: bold;
 }
-/* Fixed column percentage allocation for neat alignment */
-.sync-report-table th:nth-child(1), .sync-report-table td:nth-child(1) { width: 15%; font-size: 11px; } /* Tariqh */
-.sync-report-table th:nth-child(2), .sync-report-table td:nth-child(2) { width: 26%; text-align: left; font-weight: bold; } /* Vivran */
-.sync-report-table th:nth-child(3), .sync-report-table td:nth-child(3) { width: 14%; } /* Type */
-.sync-report-table th:nth-child(4), .sync-report-table td:nth-child(4) { width: 11%; } /* Cr */
-.sync-report-table th:nth-child(5), .sync-report-table td:nth-child(5) { width: 11%; } /* Db */
-.sync-report-table th:nth-child(6), .sync-report-table td:nth-child(6) { width: 22%; font-size: 11px; } /* Status */
+.sync-report-table th:nth-child(1), .sync-report-table td:nth-child(1) { width: 15%; font-size: 11px; }
+.sync-report-table th:nth-child(2), .sync-report-table td:nth-child(2) { width: 26%; text-align: left; font-weight: bold; }
+.sync-report-table th:nth-child(3), .sync-report-table td:nth-child(3) { width: 14%; }
+.sync-report-table th:nth-child(4), .sync-report-table td:nth-child(4) { width: 11%; }
+.sync-report-table th:nth-child(5), .sync-report-table td:nth-child(5) { width: 11%; }
+.sync-report-table th:nth-child(6), .sync-report-table td:nth-child(6) { width: 22%; font-size: 11px; }
 
 /* --- SYSTEM AUDIT LOG ENGINE STYLES --- */
-#auditLogScreen { position: fixed; inset: 0; background: #fff; z-index: 9999; display: none; padding: 20px; overflow-y: auto; box-sizing: border-box; }
-.audit-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-.audit-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px; margin-bottom: 8px; font-size: 13px; }
-.audit-badge { padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 11px; color: #fff; text-transform: uppercase; }
+#auditLogScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #0b293d, #04111b); z-index: 9999; display: none; padding: 20px; overflow-y: auto; box-sizing: border-box; color: #e8fbff; animation: holoIrisOpen 0.42s cubic-bezier(0.19, 1, 0.22, 1) both; }
+.audit-card { background: rgba(9, 34, 52, 0.88); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 0 16px rgba(0, 229, 255, 0.16); animation: holoFloatSlow 5s ease-in-out infinite; }
+.audit-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(0, 229, 255, 0.3); padding-bottom: 6px; margin-bottom: 8px; font-size: 13px; }
+.audit-badge { padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 11px; color: #05141f; text-transform: uppercase; }
 .badge-edit { background: var(--warning); }
-.badge-delete { background: var(--danger); }
-.audit-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #f1f5f9; }
+.badge-delete { background: var(--danger); color: #fff; }
+.audit-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; background: rgba(4, 17, 27, 0.75); padding: 10px; border-radius: 8px; border: 1px solid rgba(0, 229, 255, 0.2); }
 .audit-side { overflow: hidden; }
 .audit-title { font-weight: bold; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-.color-old { color: #dc2626; }
-.color-new { color: #16a34a; }
-.audit-date-alert { background: #fff1f2; color: #e11d48; font-weight: bold; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; font-size: 11px; }
+.color-old { color: #ff8a80; }
+.color-new { color: #69f0ae; }
+.audit-date-alert { background: rgba(244, 67, 54, 0.2); color: #ff8a80; border: 1px solid rgba(255, 138, 128, 0.45); font-weight: bold; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; font-size: 11px; }
 
 /* Tracker Summary Header Style */
 .tracker-balance-box {
-  background: var(--primary);
-  color: white;
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(8, 38, 58, 0.92));
+  border: 1.5px solid rgba(0, 229, 255, 0.65);
+  clip-path: var(--hud-frame);
+  color: #e8fbff;
   border-radius: 12px;
-  padding: 10px;
-  margin-bottom: 12px;
+  padding: 12px 10px 18px 10px;
+  margin-bottom: 14px;
   display: flex;
   justify-content: space-around;
   align-items: center;
   text-align: center;
-  box-shadow: var(--card-shadow);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.28);
+  animation: holoPulse 3.6s ease-in-out infinite;
 }
 .tracker-balance-box div {
   flex: 1;
 }
 .tracker-balance-box div:not(:last-child) {
-  border-right: 1px solid rgba(255,255,255,0.2);
+  border-right: 1px solid rgba(0, 229, 255, 0.3);
 }
 .tracker-balance-box span {
   display: block;
   font-size: 10px;
   text-transform: uppercase;
   opacity: 0.9;
+  color: #84ffff;
 }
 .tracker-balance-box b {
   font-size: 15px;
@@ -169,11 +178,11 @@ margin:5mm;
   text-align: center;
   vertical-align: middle;
 }
-#ledgerTable th:nth-child(1), #ledgerTable td:nth-child(1) { width: 15%; font-size: 11px; } /* Date */
-#ledgerTable th:nth-child(2), #ledgerTable td:nth-child(2) { width: 32%; text-align: left; word-break: break-word; } /* Desc */
-#ledgerTable th:nth-child(3), #ledgerTable td:nth-child(3) { width: 24%; white-space: nowrap; } /* Cr */
-#ledgerTable th:nth-child(4), #ledgerTable td:nth-child(4) { width: 24%; white-space: nowrap; } /* Db */
-#ledgerTable th:nth-child(5), #ledgerTable td:nth-child(5) { width: 5%; } /* Action */
+#ledgerTable th:nth-child(1), #ledgerTable td:nth-child(1) { width: 15%; font-size: 11px; }
+#ledgerTable th:nth-child(2), #ledgerTable td:nth-child(2) { width: 32%; text-align: left; word-break: break-word; }
+#ledgerTable th:nth-child(3), #ledgerTable td:nth-child(3) { width: 24%; white-space: nowrap; }
+#ledgerTable th:nth-child(4), #ledgerTable td:nth-child(4) { width: 24%; white-space: nowrap; }
+#ledgerTable th:nth-child(5), #ledgerTable td:nth-child(5) { width: 5%; }
 
 .unit-tag {
   display: block;
@@ -200,14 +209,18 @@ margin:5mm;
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-  --primary: #512da8;
-  --primary-light: #673ab7;
-  --secondary: #2196f3;
-  --success: #4caf50;
-  --danger: #f44336;
-  --warning: #ff9800;
-  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  --primary: #00e5ff;
+  --primary-light: #7ef9ff;
+  --secondary: #ffd54f;
+  --success: #00e676;
+  --danger: #ff5252;
+  --warning: #ffab40;
+  --holo-surface: linear-gradient(155deg, rgba(11, 52, 78, 0.84) 0%, rgba(5, 22, 36, 0.92) 100%);
+  --holo-border: rgba(0, 245, 255, 0.78);
+  --bg-gradient: radial-gradient(circle at 50% 42%, #1d4a64 0%, #0b2232 58%, #040c14 100%);
+  --card-shadow: 0 0 28px rgba(0, 229, 255, 0.34), inset 0 0 20px rgba(0, 229, 255, 0.16);
+  --hud-frame: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  --hud-pill: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
 }
 
 .login-title{
@@ -216,44 +229,208 @@ font-weight:900;
 letter-spacing:2px;
 text-align:center;
 white-space:nowrap;
+color:#7ef9ff;
+text-shadow:0 0 12px rgba(0, 229, 255, 0.85);
+animation: holoTextGlow 2.6s ease-in-out infinite;
 }
 
   body {
     font-family: 'Noto Sans Devanagari', sans-serif;
     background: var(--bg-gradient);
     margin: 0; padding: 0;
-    height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    color: #333;
+    color: #e8fbff;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Scanlines + Animated Hologram Sweep Beam */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 245, 255, 0.04) 0px,
+      rgba(0, 245, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 95px;
+    top: -120px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 245, 255, 0.12) 48%,
+      rgba(255, 213, 79, 0.09) 52%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+    animation: holoScanSweep 6.5s linear infinite;
+  }
+
+  @keyframes holoScanSweep {
+    0% { top: -120px; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 105vh; opacity: 0; }
+  }
+
+  @keyframes holoFloatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes holoIrisOpen {
+    0% {
+      opacity: 0;
+      clip-path: inset(38% 18% 38% 18% round 14px);
+      transform: perspective(900px) rotateX(10deg) translateY(18px) scale(0.82);
+    }
+    60% {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 14px);
+    }
+    100% {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 14px);
+      transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+    }
+  }
+
+  @keyframes holoOpenBeamBurst {
+    0% {
+      opacity: 0;
+      transform: translateX(-50%) scaleX(0.25) scaleY(0.15);
+    }
+    55% {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1.18) scaleY(1.22);
+    }
+    100% {
+      opacity: 0.85;
+      transform: translateX(-50%) scaleX(1) scaleY(1);
+    }
+  }
+
+  @keyframes shapeSweepMove {
+    0% {
+      opacity: 0.95;
+      transform: translateX(-120%) skewX(-24deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(220%) skewX(-24deg);
+    }
+  }
+
+  .shape-touch-sweep {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: inherit;
+    z-index: 6;
+    box-shadow: inset 0 0 0 2px #7ef9ff, inset 0 0 18px rgba(126, 249, 255, 0.72), inset 0 0 8px rgba(255, 213, 79, 0.5);
+  }
+  .shape-touch-sweep::after {
+    content: "";
+    position: absolute;
+    top: -15%;
+    bottom: -15%;
+    width: 48%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(126, 249, 255, 0.25) 30%,
+      rgba(255, 255, 255, 0.75) 50%,
+      rgba(255, 213, 79, 0.45) 70%,
+      transparent 100%
+    );
+    animation: shapeSweepMove 0.44s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+
+  @keyframes holoTextGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(0, 229, 255, 0.65); }
+    50% { text-shadow: 0 0 18px rgba(0, 229, 255, 1), 0 0 26px rgba(255, 213, 79, 0.35); }
+  }
+
+  @keyframes holoOrbitSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(6deg) scale(1.05); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+
+  @keyframes holoDiscPulse {
+    0%, 100% { transform: translateX(-50%) scale(0.92); opacity: 0.75; }
+    50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+  }
+
+  @keyframes holoBeamCone {
+    0%, 100% { transform: translateX(-50%) scaleY(0.94); opacity: 0.55; }
+    50% { transform: translateX(-50%) scaleY(1.06); opacity: 0.92; }
+  }
+
+  @keyframes holoSparkleOrbit {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.05); }
+    100% { transform: rotate(360deg) scale(1); }
   }
 
   header {
-    background: var(--primary);
-    color: white;
+    background: linear-gradient(90deg, rgba(4, 24, 38, 0.96), rgba(9, 46, 70, 0.96), rgba(4, 24, 38, 0.96));
+    color: #7ef9ff;
     text-align: center;
     padding: 18px;
     font-size: 20px;
     font-weight: 700;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 24px rgba(0, 229, 255, 0.3);
+    border-bottom: 1.5px solid var(--holo-border);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
     position: relative;
     letter-spacing: 1px;
+    z-index: 2;
+    animation: holoPulse 4.5s ease-in-out infinite;
   }
 
-  .screen { display: none; padding: 15px; max-width: 600px; margin: 0 auto; width: 100%; box-sizing: border-box; }
-  .active { display: block; animation: fadeIn 0.4s ease; }
+  .screen { display: none; padding: 15px 15px 46px 15px; max-width: 600px; margin: 0 auto; width: 100%; box-sizing: border-box; position: relative; z-index: 2; }
+  .active { display: block; animation: holoIrisOpen 0.42s cubic-bezier(0.19, 1, 0.22, 1) both; }
 
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes holoPulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(0, 229, 255, 0.24), inset 0 0 10px rgba(0, 229, 255, 0.08); }
+    50% { box-shadow: 0 0 28px rgba(0, 229, 255, 0.44), inset 0 0 16px rgba(255, 213, 79, 0.14); }
+  }
 
-  h2 { color: var(--primary); font-size: 22px; margin-bottom: 20px; }
+  h2 {
+    color: #7ef9ff;
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+    animation: holoTextGlow 3.5s ease-in-out infinite;
+  }
 
   /* Home Buttons */
   .account-btn {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: white;
-    color: var(--primary);
+    background: var(--holo-surface);
+    color: #7ef9ff;
     margin: 15px auto;
     padding: 20px;
     border-radius: 16px;
@@ -261,49 +438,137 @@ white-space:nowrap;
     font-size: 18px;
     font-weight: 700;
     box-shadow: var(--card-shadow);
-    border: 2px solid transparent;
-    transition: all 0.3s ease;
+    border: 1.5px solid var(--holo-border);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     cursor: pointer;
+    animation: holoFloatSlow 4.2s ease-in-out infinite;
   }
-  .account-btn:active { transform: scale(0.98); border-color: var(--primary); }
+  .account-btn:active, .account-btn.touch-active {
+    transform: perspective(800px) rotateX(4deg) scale(0.975);
+    border-color: #ffffff;
+    box-shadow: 0 0 24px rgba(126, 249, 255, 0.78), inset 0 0 18px rgba(126, 249, 255, 0.35);
+  }
 
   .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 28px;
   }
   .dash-card {
-    background: white;
-    padding: 15px 10px;
-    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    background: var(--holo-surface);
+    padding: 15px 10px 22px 10px;
+    clip-path: var(--hud-frame);
     text-align: center;
+    border: 1.5px solid var(--holo-border);
     box-shadow: var(--card-shadow);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    animation: holoFloatSlow 3.8s ease-in-out infinite, holoPulse 4.2s ease-in-out infinite;
   }
-  .dash-card .title { font-size: 12px; color: #666; margin-bottom: 5px; }
+  .dash-card:hover {
+    transform: translateY(-3px) scale(1.015);
+  }
+  .dash-card:active, .dash-card.touch-active {
+    transform: perspective(800px) rotateX(4deg) scale(0.975);
+    border-color: #ffffff;
+    box-shadow: 0 0 26px rgba(126, 249, 255, 0.85), inset 0 0 22px rgba(126, 249, 255, 0.38);
+  }
+  .dash-card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 72%;
+    height: 30px;
+    background: linear-gradient(to top, rgba(126, 249, 255, 0.32), rgba(0, 229, 255, 0.08) 65%, transparent 100%);
+    clip-path: polygon(22% 100%, 78% 100%, 100% 0%, 0% 0%);
+    pointer-events: none;
+    animation: holoBeamCone 2.8s ease-in-out infinite;
+  }
+  .dash-card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 68px;
+    height: 5px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, #ffffff 0%, #7ef9ff 48%, #ffd54f 85%, transparent 100%);
+    box-shadow: 0 0 14px rgba(126, 249, 255, 0.95), 0 0 24px rgba(255, 213, 79, 0.45);
+    pointer-events: none;
+    animation: holoDiscPulse 2.6s ease-in-out infinite;
+  }
+  .dash-card:nth-child(2) { animation-delay: 0.4s, 0.4s; }
+  .dash-card:nth-child(3) { animation-delay: 0.8s, 0.8s; }
+  .dash-card:nth-child(4) { animation-delay: 1.2s, 1.2s; }
+  .dash-card .title { font-size: 12px; color: #9ceeff; margin-bottom: 5px; font-weight: 700; }
   .dash-card .amt { font-size: 16px; font-weight: 800; }
 
-  /* Balance Box Style */
   .balance-box {
-    background: white;
-    border-radius: 16px;
-    padding: 15px;
-    margin: 10px auto 20px;
+    position: relative;
+    overflow: hidden;
+    background: var(--holo-surface);
+    clip-path: var(--hud-frame);
+    padding: 15px 16px 22px 16px;
+    margin: 12px auto 24px;
     width: 100%;
     box-sizing: border-box;
+    border: 1.5px solid var(--holo-border);
     box-shadow: var(--card-shadow);
     font-size: 18px;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    border-left: 5px solid var(--primary);
+    border-left: 5px solid var(--secondary);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    animation: holoFloatSlow 4.6s ease-in-out infinite;
+  }
+  .balance-box::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 62%;
+    height: 28px;
+    background: linear-gradient(to top, rgba(126, 249, 255, 0.28), rgba(0, 229, 255, 0.06) 65%, transparent 100%);
+    clip-path: polygon(22% 100%, 78% 100%, 100% 0%, 0% 0%);
+    pointer-events: none;
+    animation: holoBeamCone 3s ease-in-out infinite;
+  }
+  .balance-box::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 96px;
+    height: 5px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, #ffffff 0%, #7ef9ff 50%, rgba(255, 213, 79, 0.9) 85%, transparent 100%);
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.95);
+    pointer-events: none;
+    animation: holoDiscPulse 2.8s ease-in-out infinite;
+  }
+  #balanceCards .balance-box:nth-child(2) { animation-delay: 0.3s; }
+  #balanceCards .balance-box:nth-child(3) { animation-delay: 0.6s; }
+  #balanceCards .balance-box:nth-child(4) { animation-delay: 0.9s; }
+  #balanceCards .balance-box:nth-child(5) { animation-delay: 1.2s; }
+  .balance-box:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 0 28px rgba(255, 213, 79, 0.35), 0 0 22px rgba(0, 229, 255, 0.45);
+    transform: translateY(-3px) scale(1.01);
+  }
+  .balance-box:active, .balance-box.touch-active {
+    transform: perspective(800px) rotateX(4deg) scale(0.98);
+    border-color: #ffffff;
+    box-shadow: 0 0 28px rgba(126, 249, 255, 0.85), inset 0 0 22px rgba(126, 249, 255, 0.38);
   }
 
-  .credit { color: #0d47a1; font-weight: 700; }
-  .debit { color: #d32f2f; font-weight: 700; }
-  .balance { color: var(--success); font-weight: 800; font-size: 1.1em; }
+  .credit { color: #64b5f6; font-weight: 700; text-shadow: 0 0 8px rgba(100, 181, 246, 0.35); }
+  .debit { color: #ff8a80; font-weight: 700; text-shadow: 0 0 8px rgba(255, 138, 128, 0.35); }
+  .balance { color: #69f0ae; font-weight: 800; font-size: 1.1em; text-shadow: 0 0 10px rgba(105, 240, 174, 0.35); }
 
-  /* Filters Area */
   .filters {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -313,66 +578,95 @@ white-space:nowrap;
   
   input, select {
     width: 100%; padding: 12px; margin: 5px 0;
-    border: 1.5px solid #ddd; border-radius: 10px;
+    border: 1.5px solid rgba(0, 245, 255, 0.45); border-radius: 10px;
     font-size: 15px; box-sizing: border-box;
-    background: white; transition: border-color 0.3s;
+    background: rgba(5, 22, 34, 0.9); color: #e8fbff; transition: border-color 0.2s, box-shadow 0.2s;
   }
-  input:focus { border-color: var(--primary); outline: none; }
+  input:focus, select:focus, input:active, select:active, input.touch-active, select.touch-active {
+    border-color: #ffffff;
+    box-shadow: 0 0 16px rgba(126, 249, 255, 0.6), inset 0 0 10px rgba(126, 249, 255, 0.25);
+    outline: none;
+  }
+  input::placeholder { color: rgba(178, 235, 242, 0.55); }
 
-  /* Table Style */
   .table-container {
+    position: relative;
     height: calc(100vh - 380px);
     overflow-y: auto;
-    background: white;
-    border-radius: 16px;
+    background: var(--holo-surface);
+    border: 1.5px solid var(--holo-border);
+    clip-path: var(--hud-frame);
     box-shadow: var(--card-shadow);
     margin-top: 10px;
+    animation: holoPulse 5s ease-in-out infinite;
   }
 
   table { width: 100%; border-collapse: collapse; }
   th { 
-    background: #f8f9fa; 
-    color: var(--primary); 
+    background: rgba(6, 33, 50, 0.96); 
+    color: #ffd54f; 
     padding: 12px; 
     font-size: 14px;
     position: sticky; top: 0; z-index: 10;
-    border-bottom: 2px solid #eee;
+    border-bottom: 2px solid rgba(0, 245, 255, 0.45);
   }
-  td { padding: 12px 8px; border-bottom: 1px solid #f0f0f0; font-size: 15px; vertical-align: middle; }
+  tr { position: relative; }
+  td { padding: 12px 8px; border-bottom: 1px solid rgba(0, 229, 255, 0.16); font-size: 15px; vertical-align: middle; color: #e8fbff; transition: background 0.16s ease, box-shadow 0.16s ease; }
+  tr:active td, tr.touch-row td {
+    background: linear-gradient(90deg, rgba(126, 249, 255, 0.28), rgba(255, 213, 79, 0.16), rgba(126, 249, 255, 0.28));
+    box-shadow: inset 0 1px 0 rgba(126, 249, 255, 0.75), inset 0 -1px 0 rgba(126, 249, 255, 0.75);
+  }
 
-  .customer-name { font-weight: 700; color: var(--secondary); text-align: left; cursor: pointer; text-decoration: underline; }
-  .td-date { font-size: 12px; color: #666; font-weight: 600; }
+  .customer-name { font-weight: 700; color: #7ef9ff; text-align: left; cursor: pointer; text-decoration: underline; }
+  .td-date { font-size: 12px; color: #9ceeff; font-weight: 600; }
 
-  /* Buttons Styling */
-  button { border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; font-family: inherit; }
+  button {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.13s ease, box-shadow 0.16s ease, filter 0.13s ease;
+    font-family: inherit;
+  }
+  button:active, button.touch-active {
+    transform: perspective(800px) rotateX(4deg) scale(0.965);
+    filter: brightness(1.22);
+    box-shadow: 0 0 22px rgba(126, 249, 255, 0.85), inset 0 0 14px rgba(255, 255, 255, 0.45) !important;
+  }
   
   .add-btn, .print-btn {
     padding: 12px; margin: 10px 5px; width: 48%;
-    font-size: 16px; font-weight: bold; color: white;
+    font-size: 16px; font-weight: bold; color: #05141f;
+    clip-path: var(--hud-pill);
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    animation: holoFloatSlow 3.5s ease-in-out infinite;
   }
-  .add-btn { background: var(--success); box-shadow: 0 4px 12px rgba(76,175,80,0.3); }
-  .print-btn { background: var(--secondary); box-shadow: 0 4px 12px rgba(33,150,243,0.3); }
+  .add-btn { background: linear-gradient(135deg, #00e676, #00bfa5); box-shadow: 0 0 18px rgba(0, 230, 118, 0.45); }
+  .print-btn { background: linear-gradient(135deg, #00e5ff, #ffd54f); box-shadow: 0 0 18px rgba(0, 229, 255, 0.45); animation-delay: 0.5s; }
 
-  .edit-btn { background: #fff3e0; color: var(--warning); padding: 8px; margin-right: 4px; border: 1px solid #ffe0b2; }
-  .delete-btn { background: #ffebee; color: var(--danger); padding: 8px; border: 1px solid #ffcdd2; }
+  .edit-btn { background: rgba(255, 171, 64, 0.18); color: #ffd54f; padding: 8px; margin-right: 4px; border: 1px solid rgba(255, 213, 79, 0.45); }
+  .delete-btn { background: rgba(255, 82, 82, 0.18); color: #ff8a80; padding: 8px; border: 1px solid rgba(255, 138, 128, 0.45); }
   
   .back-btn {
-    background: #eee; color: #333;
+    background: rgba(0, 229, 255, 0.15); color: #7ef9ff; border: 1px solid var(--holo-border);
     padding: 8px 16px; border-radius: 8px; margin-bottom: 15px;
     font-weight: 600; display: inline-block;
   }
 
   .logout-btn-header {
     position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-    background: rgba(255,255,255,0.2); color: white;
-    padding: 6px 12px; font-size: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(0, 229, 255, 0.16); color: #7ef9ff;
+    padding: 6px 12px; font-size: 12px; border-radius: 6px; border: 1px solid rgba(0, 245, 255, 0.55);
+  }
+  .logout-btn-header:active, .logout-btn-header.touch-active {
+    transform: translateY(-50%) scale(0.96);
   }
 
-  /* Daily Report Button Styling */
   .report-btn {
-    background: #607d8b;
-    color: white;
+    background: rgba(0, 229, 255, 0.18);
+    color: #ffd54f;
+    border: 1px solid rgba(255, 213, 79, 0.5);
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 12px;
@@ -384,92 +678,188 @@ white-space:nowrap;
 
   /* Security Screen */
   #lockScreen {
-    position: fixed; inset: 0; background: var(--primary);
-    color: white; z-index: 10000; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; padding: 30px;
+    position: fixed; inset: 0;
+    min-height: 100dvh;
+    background: radial-gradient(circle at center, #143f58 0%, #061521 65%, #030b12 100%);
+    color: #e8fbff; z-index: 10000; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; padding: 24px 20px 36px 20px;
+    overflow-y: auto; box-sizing: border-box;
   }
-  .lock-input {
-    width: 100%; max-width: 260px; padding: 15px; margin: 20px 0;
-    border-radius: 12px; border: none; text-align: center;
-    font-size: 28px; letter-spacing: 8px; color: var(--primary);
-    font-weight: bold; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  .lock-shield-ring {
+    position: relative;
+    background: radial-gradient(circle, rgba(0, 230, 118, 0.22), rgba(0, 229, 255, 0.12));
+    border: 2px solid var(--holo-border);
+    box-shadow: 0 0 32px rgba(0, 229, 255, 0.42), 0 0 46px rgba(255, 213, 79, 0.22);
+    padding: 30px;
+    border-radius: 50%;
+    margin-bottom: 22px;
+    flex-shrink: 0;
+    animation: holoOrbitSpin 4.5s ease-in-out infinite, holoPulse 3.2s ease-in-out infinite;
   }
-  .lock-btn {
-    background: var(--success); color: white; padding: 16px;
-    width: 100%; max-width: 260px; border-radius: 12px;
-    font-size: 18px; font-weight: 700; margin-top: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  .lock-shield-ring::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 213, 79, 0.85);
+    box-shadow: 0 0 16px rgba(255, 213, 79, 0.45);
+    animation: holoSparkleOrbit 7s linear infinite;
+    pointer-events: none;
   }
-  .fp-btn { background: var(--secondary); margin-top: 15px; }
-  .reg-fp-btn { background: var(--warning); margin-top: 15px; }
 
-  #printPreviewModal { background: #1a1a1a; }
-  .preview-toolbar { background: white; padding: 15px; display: flex; gap: 15px; align-items: center; justify-content: space-between; }
+  /* Dark PIN box + block white browser autofill */
+  .lock-input,
+  .lock-input:focus,
+  .lock-input:-webkit-autofill,
+  .lock-input:-webkit-autofill:hover,
+  .lock-input:-webkit-autofill:focus,
+  .lock-input:-webkit-autofill:active {
+    width: 100%; max-width: 260px; padding: 15px; margin: 18px 0;
+    border-radius: 12px; border: 1.5px solid var(--holo-border); text-align: center;
+    font-size: 28px; letter-spacing: 8px; color: #7ef9ff !important;
+    background: rgba(5, 22, 34, 0.92) !important;
+    -webkit-text-fill-color: #7ef9ff !important;
+    -webkit-box-shadow: inset 0 0 0 1000px rgba(5, 22, 34, 0.94), 0 0 20px rgba(0, 229, 255, 0.25) !important;
+    box-shadow: inset 0 0 0 1000px rgba(5, 22, 34, 0.94), 0 0 20px rgba(0, 229, 255, 0.25);
+    font-weight: bold;
+    flex-shrink: 0;
+    outline: none;
+  }
+
+  /* Pill shape + allow text wrap so "Face / Fingerprint Register" never clips */
+  .lock-btn {
+    background: linear-gradient(135deg, #00e676, #00b0ff); color: #04141f; padding: 14px 20px;
+    width: 100%; max-width: 260px; min-height: 52px; border-radius: 12px;
+    clip-path: var(--hud-pill);
+    font-size: 16px; font-weight: 700; margin-top: 10px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+    animation: holoFloatSlow 3.8s ease-in-out infinite;
+  }
+  .fp-btn { background: linear-gradient(135deg, #00e5ff, #0288d1); color: #04141f; margin-top: 14px; }
+  .reg-fp-btn { background: linear-gradient(135deg, #ffd54f, #ff9800); color: #04141f; margin-top: 14px; }
+
+  #printPreviewModal { background: rgba(3, 12, 20, 0.96); }
+  #printPreviewModal[style*="display: block"] #previewContent { animation: holoIrisOpen 0.42s cubic-bezier(0.19, 1, 0.22, 1) both; }
+  .preview-toolbar { background: rgba(8, 32, 49, 0.96); color: #7ef9ff; border-bottom: 1.5px solid var(--holo-border); padding: 15px; display: flex; gap: 15px; align-items: center; justify-content: space-between; }
   
   .popup {
     display: none; justify-content: center; align-items: center;
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 2000;
+    background: rgba(2, 10, 18, 0.78); z-index: 2000;
+    perspective: 1100px;
+  }
+  .holo-projector-stage {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    padding-bottom: 34px;
+  }
+  .holo-projector-stage.opening {
+    animation: holoIrisOpen 0.42s cubic-bezier(0.19, 1, 0.22, 1) both;
+  }
+  .holo-projector-stage::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    width: 68%;
+    height: 54px;
+    background: linear-gradient(to top, rgba(126, 249, 255, 0.34), rgba(0, 229, 255, 0.1) 60%, transparent 100%);
+    clip-path: polygon(20% 100%, 80% 100%, 100% 0%, 0% 0%);
+    pointer-events: none;
+    z-index: 1;
+    animation: holoBeamCone 2.6s ease-in-out infinite;
+  }
+  .holo-projector-stage.opening::before {
+    animation: holoOpenBeamBurst 0.44s cubic-bezier(0.19, 1, 0.22, 1) both, holoBeamCone 2.6s ease-in-out 0.44s infinite;
+  }
+  .holo-projector-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 148px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #ffffff 0%, #7ef9ff 38%, rgba(0, 229, 255, 0.45) 68%, rgba(255, 213, 79, 0.25) 85%, transparent 100%);
+    border: 1px solid rgba(126, 249, 255, 0.75);
+    box-shadow: 0 0 22px rgba(126, 249, 255, 0.95), 0 0 38px rgba(0, 229, 255, 0.55);
+    pointer-events: none;
+    z-index: 2;
+    animation: holoDiscPulse 2.6s ease-in-out infinite;
+  }
+  .holo-projector-stage.opening::after {
+    animation: holoOpenBeamBurst 0.44s cubic-bezier(0.19, 1, 0.22, 1) both, holoDiscPulse 2.6s ease-in-out 0.44s infinite;
   }
   .popup-content {
-    background: white; border-radius: 24px; padding: 25px;
-    width: 90%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 3;
+    background: linear-gradient(160deg, rgba(10, 46, 72, 0.9), rgba(5, 21, 34, 0.95));
+    border: 1.5px solid var(--holo-border);
+    clip-path: var(--hud-frame);
+    color: #e8fbff;
+    padding: 25px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 0 36px rgba(0, 229, 255, 0.35), inset 0 0 22px rgba(0, 229, 255, 0.16);
+    animation: holoPulse 3.6s ease-in-out infinite;
   }
   .popup-btn-container { display: flex; gap: 10px; margin-top: 25px; }
-  .popup-btn { padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700; flex: 1; }
-  .save-btn { background: var(--success); color: white; }
-  .cancel-btn { background: #f5f5f5; color: #666; }
+  .popup-btn { padding: 14px; border-radius: 12px; clip-path: var(--hud-pill); font-size: 16px; font-weight: 700; flex: 1; }
+  .save-btn { background: linear-gradient(135deg, #00e676, #00bfa5); color: #04141f; }
+  .cancel-btn { background: rgba(255, 255, 255, 0.12); color: #b2ebf2; border: 1px solid rgba(0, 229, 255, 0.35); }
 
-  /* FIX: Full No-Scroll 100% Screen Fit for Mobile Layout */
   .bank-track-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 11px;
-    table-layout: fixed; /* Dynamic calculations fixed inside 100% boundary */
+    table-layout: fixed;
   }
   .bank-track-table th, .bank-track-table td {
-    padding: 8px 1px; /* Super tight padding to avoid collision */
-    border: 1px solid #ddd;
+    padding: 8px 1px;
+    border: 1px solid rgba(0, 229, 255, 0.25);
     text-align: center;
     vertical-align: middle;
     word-break: break-all;
   }
   .bank-track-table td {
-    white-space: nowrap; /* Ensures amount stays in a single line */
+    white-space: nowrap;
   }
   .bank-track-table td:nth-child(1) {
-    white-space: normal; /* Name column wraps to next line if long */
+    white-space: normal;
     word-break: break-word;
   }
-  .bank-track-table th { background: #512da8; color: white; font-weight: bold; }
+  .bank-track-table th { background: rgba(0, 229, 255, 0.18); color: #ffd54f; font-weight: bold; }
   
-  /* PERFECT PROPORTIONS UPDATED: Name coloum chota kiya (20%), amount coloums bade kiye for exact 100% no-scroll fit */
   .bank-track-table th:nth-child(1), .bank-track-table td:nth-child(1) { width: 20%; text-align: left; font-weight: bold; }
   .bank-track-table th:nth-child(2), .bank-track-table td:nth-child(2) { width: 18%; }
   .bank-track-table th:nth-child(3), .bank-track-table td:nth-child(3) { width: 22%; }
   .bank-track-table th:nth-child(4), .bank-track-table td:nth-child(4) { width: 25%; }
   .bank-track-table th:nth-child(5), .bank-track-table td:nth-child(5) { width: 15%; }
 
-  /* UPDATED BADGES: Clear, Pending and Advance Color States */
-  .status-badge-success { background: #e8f5e9; color: #2e7d32; font-weight: bold; padding: 2px 3px; border-radius: 4px; font-size: 9px; display: inline-block; }
-  .status-badge-pending { background: #ffebee; color: #c62828; font-weight: bold; padding: 2px 3px; border-radius: 4px; font-size: 9px; display: inline-block; }
-  .status-badge-advance { background: #e3f2fd; color: #0d47a1; font-weight: bold; padding: 2px 3px; border-radius: 4px; font-size: 9px; display: inline-block; }
+  .status-badge-success { background: rgba(0, 230, 118, 0.18); color: #69f0ae; border: 1px solid rgba(105, 240, 174, 0.45); font-weight: bold; padding: 2px 3px; border-radius: 4px; font-size: 9px; display: inline-block; }
+  .status-badge-pending { background: rgba(255, 82, 82, 0.18); color: #ff8a80; border: 1px solid rgba(255, 138, 128, 0.45); font-weight: bold; padding: 2px 3px; border-radius: 4px; font-size: 9px; display: inline-block; }
+  .status-badge-advance { background: rgba(0, 229, 255, 0.18); color: #84ffff; border: 1px solid rgba(132, 255, 255, 0.45); font-weight: bold; padding: 2px 3px; border-radius: 4px; font-size: 9px; display: inline-block; }
 </style>
 </head>
 <body>
 
 <div id="lockScreen">
   <div class="login-title">SAINI TRADING COMPANY</div>
-  <div style="font-size: 14px; opacity: 0.8; margin-bottom: 30px;">Daily Cash Ledger</div>
+  <div style="font-size: 14px; opacity: 0.85; color: #ffd54f; margin-bottom: 24px;">Daily Cash Ledger</div>
   
-  <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 50%; margin-bottom: 25px;">
-    <i class="fas fa-shield-halved" style="font-size: 50px;"></i>
+  <div class="lock-shield-ring">
+    <i class="fas fa-shield-halved" style="font-size: 50px; color: #7ef9ff;"></i>
   </div>
   
-  <h2 id="lockStatus" style="color: white; margin-bottom: 5px;">सुरक्षित प्रवेश</h2>
-  <p style="font-size: 14px; opacity: 0.8; margin-bottom: 10px;">अपना PIN दर्ज करें</p>
+  <h2 id="lockStatus" style="color: #7ef9ff; margin-bottom: 5px;">सुरक्षित प्रवेश</h2>
+  <p style="font-size: 14px; opacity: 0.85; color: #b2ebf2; margin-bottom: 8px;">अपना PIN दर्ज करें</p>
   
-  <input type="password" id="pinInput" class="lock-input" placeholder="••••" maxlength="6" inputmode="numeric">
+  <input type="password" id="pinInput" class="lock-input" placeholder="••••" maxlength="6" inputmode="numeric" autocomplete="off">
   <button class="lock-btn" onclick="verifyPin()">
 🔓 PIN से खोलें
 </button>
@@ -481,18 +871,18 @@ white-space:nowrap;
     <i class="fas fa-fingerprint"></i> फिंगरप्रिंट से खोलें
   </button>
   
-  <button class="forgot-btn" onclick="forgotPin()" style="background:none; color:white; border:none; margin-top:20px; text-decoration:underline; font-size:14px; cursor:pointer;">PIN भूल गए?</button>
+  <button class="forgot-btn" onclick="forgotPin()" style="background:none; color:#7ef9ff; border:none; margin-top:18px; text-decoration:underline; font-size:14px; cursor:pointer; flex-shrink:0;">PIN भूल गए?</button>
 </div>
 
 <header>
-  <i class="fas fa-store-alt" style="margin-right: 8px;"></i> SAINI TRADING COMPANY 
+  <i class="fas fa-store-alt" style="margin-right: 8px; color: #ffd54f;"></i> SAINI TRADING COMPANY 
   <button class="logout-btn-header" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
 </header>
 
 <div class="screen active" id="homeScreen">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
     <h2 style="margin: 0;">आज का हिसाब</h2>
-    <button onclick="openAuditLogScreen()" style="background: #475569; color: white; padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 13px;"><i class="fas fa-history"></i> 📝 Logs</button>
+    <button onclick="openAuditLogScreen()" style="background: rgba(0, 229, 255, 0.16); color: #7ef9ff; border: 1px solid var(--holo-border); padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 13px;"><i class="fas fa-history"></i> 📝 Logs</button>
   </div>
   
   <div class="dashboard-grid">
@@ -517,33 +907,33 @@ white-space:nowrap;
   <div id="balanceCards">
 <div class="balance-box" onclick="openCombinedLedger()" style="cursor:pointer;">
   <div style="text-align:left;">
-    <div style="font-size:14px;color:#666;">📊 सभी ENTRY</div>
-    <div class="balance">Bank + Kharch Ledger</div>
+    <div style="font-size:14px;color:#9ceeff;">📊 सभी ENTRY</div>
+    <div class="balance" style="color:#7ef9ff;">Bank + Kharch Ledger</div>
   </div>
 </div>
     <div class="balance-box" onclick="openLedger('kharchKhata')" style="cursor: pointer;">
       <div style="text-align: left;">
-        <div style="font-size: 14px; color: #666;">🧾 खर्चा खाता Balance</div>
-        <div class="balance" id="kharchBalance" style="color: var(--primary);">₹0.00</div>
+        <div style="font-size: 14px; color: #9ceeff;">🧾 खर्चा खाता Balance</div>
+        <div class="balance" id="kharchBalance" style="color: #7ef9ff;">₹0.00</div>
       </div>
     </div>
     <div class="balance-box" onclick="openLedger('bankKhata')" style="cursor: pointer;">
       <div style="text-align: left;">
-        <div style="font-size: 14px; color: #666;">🏦 बैंक खाता Balance</div>
-        <div class="balance" id="bankBalance" style="color: var(--secondary);">₹0.00</div>
+        <div style="font-size: 14px; color: #9ceeff;">🏦 बैंक खाता Balance</div>
+        <div class="balance" id="bankBalance" style="color: #ffd54f;">₹0.00</div>
       </div>
     </div>
     <div class="balance-box" onclick="openSyncReport()" style="cursor: pointer; border-left: 5px solid var(--warning);">
       <div style="text-align: left;">
-        <div style="font-size: 14px; color: #666;">📊 Data Cross Sync Report</div>
-        <div class="balance" id="syncStatusSummary" style="color: var(--warning); font-size: 16px;">चेक करें कौन सा डेटा App 1 में गया</div>
+        <div style="font-size: 14px; color: #9ceeff;">📊 Data Cross Sync Report</div>
+        <div class="balance" id="syncStatusSummary" style="color: #ffd54f; font-size: 16px;">चेक करें कौन सा डेटा App 1 में गया</div>
       </div>
     </div>
     
-    <div class="balance-box" onclick="openBankPaymentTracker()" style="cursor: pointer; border-left: 5px solid #009688;">
+    <div class="balance-box" onclick="openBankPaymentTracker()" style="cursor: pointer; border-left: 5px solid #00e5ff;">
       <div style="text-align: left;">
-        <div style="font-size: 14px; color: #666;">💳 Bank Payment Tracking Log</div>
-        <div class="balance" style="color: #009688; font-size: 16px;">चेक करें Debit/Credit & Pending Balance</div>
+        <div style="font-size: 14px; color: #9ceeff;">💳 Bank Payment Tracking Log</div>
+        <div class="balance" style="color: #69f0ae; font-size: 16px;">चेक करें Debit/Credit & Pending Balance</div>
       </div>
     </div>
   </div>
@@ -552,7 +942,7 @@ white-space:nowrap;
 <div class="screen" id="ledgerScreen">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
     <button class="back-btn" style="margin: 0;" onclick="goHome()"><i class="fas fa-arrow-left"></i> वापस</button>
-    <button onclick="openAuditLogScreen()" style="background: #475569; color: white; padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 13px;"><i class="fas fa-history"></i> Logs</button>
+    <button onclick="openAuditLogScreen()" style="background: rgba(0, 229, 255, 0.16); color: #7ef9ff; border: 1px solid var(--holo-border); padding: 8px 14px; border-radius: 8px; font-weight: bold; font-size: 13px;"><i class="fas fa-history"></i> Logs</button>
   </div>
   <h2 id="ledgerTitle" style="display: inline-block; margin-left: 10px;"></h2>
 
@@ -561,18 +951,18 @@ white-space:nowrap;
     <div style="font-size: 22px; font-weight: bold;" id="printLedgerTitle"></div>
   </div>
 
-  <div class="balance-box" style="justify-content: space-between; border-left: none; background: var(--primary); color: white; padding: 12px 6px;">
-    <div style="text-align: center; flex: 1; border-right: 1px solid rgba(255,255,255,0.2); min-width: 0; padding: 0 4px;">
-      <div style="font-size: 10px; text-transform: uppercase; opacity: 0.9; white-space: nowrap;">कुल जमा</div>
+  <div class="balance-box" style="justify-content: space-between; border-left: none; background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(7, 34, 52, 0.95)); border: 1.5px solid var(--holo-border); color: #e8fbff; padding: 12px 6px 18px 6px;">
+    <div style="text-align: center; flex: 1; border-right: 1px solid rgba(0, 229, 255, 0.3); min-width: 0; padding: 0 4px;">
+      <div style="font-size: 10px; text-transform: uppercase; opacity: 0.9; color: #84ffff; white-space: nowrap;">कुल जमा</div>
       <div id="creditTotal" style="font-weight: bold; font-size: 14px; word-break: break-all;">0.00</div>
     </div>
-    <div style="text-align: center; flex: 1; border-right: 1px solid rgba(255,255,255,0.2); min-width: 0; padding: 0 4px;">
-      <div style="font-size: 10px; text-transform: uppercase; opacity: 0.9; white-space: nowrap;">कुल निकासी</div>
+    <div style="text-align: center; flex: 1; border-right: 1px solid rgba(0, 229, 255, 0.3); min-width: 0; padding: 0 4px;">
+      <div style="font-size: 10px; text-transform: uppercase; opacity: 0.9; color: #ff8a80; white-space: nowrap;">कुल निकासी</div>
       <div id="debitTotal" style="font-weight: bold; font-size: 14px; word-break: break-all;">0.00</div>
     </div>
     <div style="text-align: center; flex: 1; min-width: 0; padding: 0 4px;">
-      <div style="font-size: 10px; text-transform: uppercase; opacity: 0.9; white-space: nowrap;">बैलेंस</div>
-      <div id="balance" style="font-weight: bold; font-size: 14px; color: #aeffae; word-break: break-all;">0.00</div>
+      <div style="font-size: 10px; text-transform: uppercase; opacity: 0.9; color: #ffd54f; white-space: nowrap;">बैलेंस</div>
+      <div id="balance" style="font-weight: bold; font-size: 14px; color: #69f0ae; word-break: break-all;">0.00</div>
     </div>
   </div>
 
@@ -619,46 +1009,48 @@ white-space:nowrap;
 </div>
 
 <div class="popup" id="popupForm">
-  <div class="popup-content">
-    <h3 id="popupTitle" style="text-align:center; color: var(--primary); margin-top: 0;">नई एंट्री जोड़ें</h3>
-    <hr style="border: none; border-top: 1px solid #eee; margin-bottom: 20px;">
-    
-    <label style="font-size: 13px; font-weight: bold; color: #666;">तारीख</label>
-    <input type="date" id="date">
-    
-    <label style="font-size: 13px; font-weight: bold; color: #666;">विवरण (नाम)</label>
-    <input list="descList" type="text" id="desc" placeholder="यहां नाम लिखें...">
-    <datalist id="descList"></datalist>
-    
-    <div style="display: flex; gap: 10px; margin-top: 10px;">
-      <div style="flex: 1;">
-        <label style="font-size: 13px; font-weight: bold; color: #0d47a1;">💰 जमा (Cr)</label>
-        <input type="number" id="credit" value="0" oninput="updateLiveAmountHints()">
-        <div id="creditUnitHint" class="live-amount-hint" style="color: #0d47a1;"></div>
+  <div class="holo-projector-stage">
+    <div class="popup-content">
+      <h3 id="popupTitle" style="text-align:center; color: #7ef9ff; margin-top: 0;">नई एंट्री जोड़ें</h3>
+      <hr style="border: none; border-top: 1px solid rgba(0, 229, 255, 0.25); margin-bottom: 20px;">
+      
+      <label style="font-size: 13px; font-weight: bold; color: #9ceeff;">तारीख</label>
+      <input type="date" id="date">
+      
+      <label style="font-size: 13px; font-weight: bold; color: #9ceeff;">विवरण (नाम)</label>
+      <input list="descList" type="text" id="desc" placeholder="यहां नाम लिखें...">
+      <datalist id="descList"></datalist>
+      
+      <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <div style="flex: 1;">
+          <label style="font-size: 13px; font-weight: bold; color: #64b5f6;">💰 जमा (Cr)</label>
+          <input type="number" id="credit" value="0" oninput="updateLiveAmountHints()">
+          <div id="creditUnitHint" class="live-amount-hint" style="color: #64b5f6;"></div>
+        </div>
+        <div style="flex: 1;">
+          <label style="font-size: 13px; font-weight: bold; color: #ff8a80;">💸 नाम (Db)</label>
+          <input type="number" id="debit" value="0" oninput="updateLiveAmountHints()">
+          <div id="debitUnitHint" class="live-amount-hint" style="color: #ff8a80;"></div>
+        </div>
       </div>
-      <div style="flex: 1;">
-        <label style="font-size: 13px; font-weight: bold; color: #d32f2f;">💸 नाम (Db)</label>
-        <input type="number" id="debit" value="0" oninput="updateLiveAmountHints()">
-        <div id="debitUnitHint" class="live-amount-hint" style="color: #d32f2f;"></div>
+      
+      <div class="popup-btn-container">
+        <button class="popup-btn cancel-btn" onclick="closePopup()">रद्द करें</button>
+        <button id="saveButton" class="popup-btn save-btn" onclick="saveNew()">💾 सुरक्षित करें</button>
       </div>
-    </div>
-    
-    <div class="popup-btn-container">
-      <button class="popup-btn cancel-btn" onclick="closePopup()">रद्द करें</button>
-      <button id="saveButton" class="popup-btn save-btn" onclick="saveNew()">💾 सुरक्षित करें</button>
     </div>
   </div>
 </div>
 
 <div id="auditLogScreen">
     <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h2 style="margin: 0; color: var(--primary);"><i class="fas fa-history"></i> एंट्री ट्रैकिंग और बदलाव लॉग (Logs)</h2>
+        <h2 style="margin: 0; color: #7ef9ff;"><i class="fas fa-history"></i> एंट्री ट्रैकिंग और बदलाव लॉग (Logs)</h2>
         <div style="display: flex; gap: 6px;">
             <button onclick="clearSystemAuditLogs()" style="background: var(--danger); color: white; padding: 8px 12px; font-size: 13px; font-weight: bold;">🗑 Logs मिटाएं</button>
-            <button onclick="closeAuditLogScreen()" style="background: var(--secondary); color: white; padding: 8px 12px; font-size: 13px; font-weight: bold;">बंद करें</button>
+            <button onclick="closeAuditLogScreen()" style="background: rgba(0, 229, 255, 0.2); color: #7ef9ff; border: 1px solid var(--holo-border); padding: 8px 12px; font-size: 13px; font-weight: bold;">बंद करें</button>
         </div>
     </div>
-    <hr style="border: none; border-top: 1px solid #ddd; margin-bottom: 15px;">
+    <hr style="border: none; border-top: 1px solid rgba(0, 229, 255, 0.25); margin-bottom: 15px;">
     <div id="auditLogContent"></div>
 </div>
 
@@ -692,14 +1084,50 @@ const firstAppDb = firstAppInstance.database();
 
 let currentPath = "";
 let allData = {};
-let descSuggestions = []; // Array of strings format "Name (Father - Village)"
-let firstAppCustomerMap = {}; // Maps lowerCase format or structural layout text -> FirstApp Customer Key
-let firstAppCustomerDetailsById = {}; // Maps FirstApp Customer Key -> { name, father, village, fullLabel }
-let syncReportMasterData = []; // Global holder for data sync records
+let descSuggestions = [];
+let firstAppCustomerMap = {};
+let firstAppCustomerDetailsById = {};
+let syncReportMasterData = [];
 let lastSelectedDate = ""; 
 let currentListener = null;
 let currentListenerRef = null;
-let masterFirstAppSuggestions = []; // Dynamic storage for absolute original App-1 structures
+let masterFirstAppSuggestions = [];
+
+function triggerOpenAnimation(el, durationSec = 0.42) {
+  if (!el) return;
+  el.classList.remove("opening");
+  el.style.animation = "none";
+  void el.offsetWidth;
+  el.style.animation = `holoIrisOpen ${durationSec}s cubic-bezier(0.19, 1, 0.22, 1) both`;
+}
+
+function triggerProjectorOpen(stageEl) {
+  if (!stageEl) return;
+  stageEl.classList.remove("opening");
+  void stageEl.offsetWidth;
+  stageEl.classList.add("opening");
+}
+
+// Shape-matched holographic sweep inside the touched element itself
+document.addEventListener("pointerdown", function (e) {
+  const interactive = e.target.closest("button, .balance-box, .dash-card, .account-btn, tr, input, select");
+  if (!interactive) return;
+
+  const activeClass = interactive.tagName === "TR" ? "touch-row" : "touch-active";
+  interactive.classList.remove(activeClass);
+  void interactive.offsetWidth;
+  interactive.classList.add(activeClass);
+  setTimeout(() => interactive.classList.remove(activeClass), 280);
+
+  if (interactive.matches("button, .balance-box, .dash-card, .account-btn")) {
+    const oldSweep = interactive.querySelector(".shape-touch-sweep");
+    if (oldSweep) oldSweep.remove();
+    const sweep = document.createElement("span");
+    sweep.className = "shape-touch-sweep";
+    interactive.appendChild(sweep);
+    setTimeout(() => sweep.remove(), 460);
+  }
+}, { passive: true });
 
 function formatMoney(num){
   return Number(num || 0).toFixed(2);
@@ -759,7 +1187,6 @@ function resolveCustomerLookupKey(rawName) {
   if (cleanName.includes(" (") && cleanName.endsWith(")")) {
     return lookupKey;
   }
-  // Prefer a customer with an actual village over "No Village" when duplicate names exist
   const matchingSugs = descSuggestions.filter(s => s.toLowerCase().startsWith(lookupKey + " ("));
   if (matchingSugs.length > 0) {
     const validVillageSug = matchingSugs.find(s => !s.toLowerCase().includes("no village)"));
@@ -772,7 +1199,6 @@ function resolveCustomerLookupKey(rawName) {
   return lookupKey;
 }
 
-// SMART LATEST SEASON RESOLVER: Handles 2-digit years (e.g. "25-11-26"), 4-digit years (e.g. "6-5-2026 tk"), and chronological push keys
 function getLatestSeasonAccountId(accSnap) {
   let targetAccountId = "default";
   if (!accSnap || !accSnap.exists()) return targetAccountId;
@@ -792,22 +1218,19 @@ function getLatestSeasonAccountId(accSnap) {
     const nodeName = String(val.name || val.season || val.title || "").trim();
 
     if (nodeKey !== "default") {
-      lastDynamicKey = nodeKey; // Firebase push keys are naturally chronological (newest is last)
+      lastDynamicKey = nodeKey;
     }
 
-    // 1. Check if App-1 explicitly flagged a season as active/current
     if (val.isActive === true || val.active === true || val.current === true) {
       activeNodeKey = nodeKey;
     }
 
-    // 2. Check explicit creation timestamp if stored on the season/account node
     const createdTs = Number(val.createdAt || val.timestamp || val.updatedAt || 0);
     if (createdTs > maxCreatedTime) {
       maxCreatedTime = createdTs;
       maxCreatedNodeKey = nodeKey;
     }
 
-    // 3. Parse DD-MM-YY, DD-MM-YYYY, or YYYY-MM-DD inside season/account name (e.g., "25-11-26" or "6-5-2026 tk")
     const partDate = nodeName.split(" ")[0].trim();
     const dmyMatch = partDate.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})$/) || nodeName.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})/);
     const ymdMatch = nodeName.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
@@ -817,7 +1240,7 @@ function getLatestSeasonAccountId(accSnap) {
       parsedTime = new Date(parseInt(ymdMatch[1]), parseInt(ymdMatch[2]) - 1, parseInt(ymdMatch[3])).getTime();
     } else if (dmyMatch) {
       let yr = parseInt(dmyMatch[3]);
-      if (yr < 100) yr += 2000; // Convert 2-digit year "26" -> 2026
+      if (yr < 100) yr += 2000;
       parsedTime = new Date(yr, parseInt(dmyMatch[2]) - 1, parseInt(dmyMatch[1])).getTime();
     }
 
@@ -826,7 +1249,6 @@ function getLatestSeasonAccountId(accSnap) {
       maxDateNodeKey = nodeKey;
     }
 
-    // 4. Parse text-based season names like "Kharif 2026", "Rabi 2026-27", "Season 2"
     const yearMatches = nodeName.match(/20\d{2}/g);
     if (yearMatches && yearMatches.length > 0) {
       const highestYear = Math.max(...yearMatches.map(Number));
@@ -848,7 +1270,6 @@ function getLatestSeasonAccountId(accSnap) {
   return targetAccountId;
 }
 
-// ULTIMATE ROUTING ENGINE: Always routes entries into the latest created season/account node in App-1
 function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitKey = null, app2EntryId = null, explicitAccountId = null, forcedFirstAppId = null) {
   const matchKey = resolveCustomerLookupKey(lookupKey);
   const firstAppId = forcedFirstAppId || secondAppData.firstAppId || firstAppCustomerMap[matchKey];
@@ -872,14 +1293,12 @@ function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitK
       firstAppData.app2Id = app2EntryId;
     }
     
-    // Live full snap read from customer accounts/seasons to find the true latest season
     firstAppDb.ref(`accounts/${firstAppId}`).once("value").then(accSnap => {
       let targetAccountId = getLatestSeasonAccountId(accSnap);
 
       const writeToLatestSeason = (finalTargetAccId) => {
         const pathTarget = `ledgers/${firstAppId}/${finalTargetAccId}`;
         if (explicitKey && explicitAccountId && explicitAccountId !== finalTargetAccId) {
-          // Entry was previously in an old season — move it cleanly to the new season
           firstAppDb.ref(`ledgers/${firstAppId}/${explicitAccountId}/${explicitKey}`).remove();
           firstAppDb.ref(`${pathTarget}/${explicitKey}`).set(firstAppData);
         } else if (explicitKey) {
@@ -889,7 +1308,6 @@ function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitK
         }
       };
       
-      // Fallback check: If accounts/{firstAppId} is empty, also inspect existing ledgers/{firstAppId} season keys
       if (targetAccountId === "default") {
         firstAppDb.ref(`ledgers/${firstAppId}`).once("value").then(ledgerSnap => {
           if (ledgerSnap.exists()) {
@@ -913,7 +1331,6 @@ function syncDataToFirstAppWithTargetRouting(lookupKey, secondAppData, explicitK
   }
 }
 
-// Looks up matching entry across all potential account paths inside First App and DELETES only that single entry cleanly
 function syncDeleteToFirstApp(customerName, secondAppData, entryId = null, forcedFirstAppId = null) {
   const lookupKey = resolveCustomerLookupKey(customerName);
   const firstAppId = forcedFirstAppId || (secondAppData && secondAppData.firstAppId) || firstAppCustomerMap[lookupKey];
@@ -926,7 +1343,6 @@ function syncDeleteToFirstApp(customerName, secondAppData, entryId = null, force
       let targetAccId = null;
       let targetChildKey = null;
 
-      // 1. Exact unique app2Id match
       if (entryId) {
         snap.forEach(accountNode => {
           const accId = accountNode.key;
@@ -940,7 +1356,6 @@ function syncDeleteToFirstApp(customerName, secondAppData, entryId = null, force
         });
       }
 
-      // 2. Exact timestamp match (for entries where App-1 preserved timestamp)
       if (!targetChildKey && secondAppData.timestamp) {
         snap.forEach(accountNode => {
           const accId = accountNode.key;
@@ -961,7 +1376,6 @@ function syncDeleteToFirstApp(customerName, secondAppData, entryId = null, force
         });
       }
 
-      // 3. Fallback for legacy entries without app2Id/timestamp: match date + source + exact amount and delete ONLY ONE entry
       if (!targetChildKey) {
         snap.forEach(accountNode => {
           const accId = accountNode.key;
@@ -993,7 +1407,9 @@ function syncDeleteToFirstApp(customerName, secondAppData, entryId = null, force
 function openLedger(type){
   currentPath = type;
   document.getElementById('homeScreen').classList.remove('active');
-  document.getElementById('ledgerScreen').classList.add('active');
+  const ls = document.getElementById('ledgerScreen');
+  ls.classList.add('active');
+  triggerOpenAnimation(ls, 0.42);
   const title = type === 'kharchKhata' ? "खर्चा खाता" : "बैंक खाता";
   document.getElementById('ledgerTitle').innerText = title;
   document.getElementById('printLedgerTitle').innerText = "(" + title + ")";
@@ -1006,12 +1422,17 @@ function goHome(){
   currentListener = null;
   currentListenerRef = null;
 } document.getElementById('ledgerScreen').classList.remove('active');
-  document.getElementById('homeScreen').classList.add('active');
+  const hs = document.getElementById('homeScreen');
+  hs.classList.add('active');
+  triggerOpenAnimation(hs, 0.42);
   updateMainBalances();
 }
 
 function openPopup(){
-  document.getElementById("popupForm").style.display = "flex";
+  const popup = document.getElementById("popupForm");
+  const stage = popup.querySelector(".holo-projector-stage");
+  popup.style.display = "flex";
+  triggerProjectorOpen(stage);
   document.getElementById("popupTitle").innerText = "नई एंट्री जोड़ें";
   
   if (lastSelectedDate) {
@@ -1036,7 +1457,6 @@ function closePopup(){
   document.getElementById("popupForm").style.display = "none";
 }
 
-// INTER-APP SAVE SYNC LOGIC (Saves clear typed text cleanly with unique entry ID & exact customer village/ID)
 function saveNew(){
   let typedName = document.getElementById("desc").value.trim();
   let lookupKey = resolveCustomerLookupKey(typedName);
@@ -1071,7 +1491,6 @@ function saveNew(){
   newEntryRef.set(data);
   syncDataToFirstAppWithTargetRouting(lookupKey, data, null, uniqueEntryId, null, matchedFirstAppId);
 
-  // ADDED FEATURE: Manual inputs instantly populated into standard local datalist suggestion arrays
   if (typedName && !descSuggestions.some(s => s.toLowerCase() === typedName.toLowerCase() || s.toLowerCase().startsWith(typedName.toLowerCase() + " ("))) {
       descSuggestions.push(typedName);
       updateDescList();
@@ -1081,10 +1500,8 @@ function saveNew(){
 }
 
 function mergeAllAppSuggestions(){
-  // Start fresh with absolute clean copy of App-1 Master List
   descSuggestions = [...masterFirstAppSuggestions];
 
-  // Loop to safely parse and merge manually typed custom records from historical offline/online cache of App-2
   if(allData) {
       Object.values(allData).forEach(e => {
           if(e && e.desc) {
@@ -1120,9 +1537,7 @@ function loadFirstAppSuggestions() {
                     fullLabel: uniqueString
                 };
                 
-                // Lowercase format layout parameters mapped safely for exact key tracking
                 firstAppCustomerMap[uniqueString.toLowerCase().trim()] = child.key;
-                // Only map plain name if not already mapped to a customer with a valid village
                 const plainKey = name.toLowerCase().trim();
                 if (!firstAppCustomerMap[plainKey] || village !== "No Village") {
                     firstAppCustomerMap[plainKey] = child.key;
@@ -1155,15 +1570,13 @@ function loadLedger(){
     allData = {};
     if(snap.exists()) {
         snap.forEach(child => {
-            if(child.key !== "history_logs") { // Filter out log directory locally
+            if(child.key !== "history_logs") {
                 allData[child.key] = child.val();
             }
         });
     }
     
-    // Safety check to blend dynamic on-the-fly manual items right into local cache datalist instantly
     mergeAllAppSuggestions();
-    
     renderTable();
   };
 
@@ -1176,7 +1589,6 @@ function deleteEntry(id) {
   if (!entry) return;
 
   if (confirm("क्या आप वाकई इस एंट्री को डिलीट करना चाहते हैं?")) {
-    // FIXED PERMISSION BYPASS: Log details sub-folder standard allow entry ke sath path par append hoga
     try {
         const sourceLabel = currentPath === "bankKhata" ? "Bank" : "Kharch";
         const timeStr = new Date().toLocaleString("en-IN");
@@ -1201,7 +1613,6 @@ function deleteEntry(id) {
   }
 }
 
-// UPDATED: Entries table shows Hindi unit label (रुपये / लाख / करोड़) below every amount
 function renderTable(){
   const from = document.getElementById("fromDate").value;
   const to = document.getElementById("toDate").value;
@@ -1260,8 +1671,8 @@ function renderTable(){
     tr.innerHTML = `
       <td class="td-date">${formatDate(e.date)}</td>
       <td class="customer-name" onclick="filterByCustomer('${e.desc}')">
-         <div style="font-weight:bold; color:var(--secondary);">${displayName}</div>
-         ${subtitleVillage ? `<div style="font-size:11px; color:#555; font-style:italic; font-weight:normal; margin-top:2px;">${subtitleVillage}</div>` : ''}
+         <div style="font-weight:bold; color:#7ef9ff;">${displayName}</div>
+         ${subtitleVillage ? `<div style="font-size:11px; color:#b2ebf2; font-style:italic; font-weight:normal; margin-top:2px;">${subtitleVillage}</div>` : ''}
       </td>
       <td class="credit">${formatMoneyWithUnit(e.credit)}</td>
       <td class="debit">${formatMoneyWithUnit(e.debit)}</td>
@@ -1293,7 +1704,7 @@ function updateMainBalancesOnly(){
       let tc=0,td=0;
       const data=snap.val()||{};
       Object.keys(data).forEach(k => {
-          if (k !== "history_logs") { // Safeguard directory files from sum arrays
+          if (k !== "history_logs") {
               let e = data[k];
               tc+=Number(e.credit || 0);
               td+=Number(e.debit || 0);
@@ -1326,7 +1737,6 @@ function updateMainBalances(){
   updateMainBalancesOnly();
 }
 
-/* FIX CODE ADDED: Daily Report layout structure adjusted to 100% width with table-layout fixed to prevent cutoff */
 function showDailyReport() {
     let dailyData = {};
     Object.values(allData).forEach(e => {
@@ -1344,13 +1754,13 @@ function showDailyReport() {
         runningBalance -= Number(e.debit);
     });
 
-    let html = `<div style="padding:10px; font-family:sans-serif; width:100%; box-sizing:border-box;">
-    <h3 style="text-align:center;color:#512da8;margin-bottom:15px;">📅 ${label} डेली रिपोर्ट</h3>
+    let html = `<div style="padding:10px; font-family:sans-serif; width:100%; box-sizing:border-box; background:#071d2c; color:#e8fbff;">
+    <h3 style="text-align:center;color:#7ef9ff;margin-bottom:15px;">📅 ${label} डेली रिपोर्ट</h3>
     <table style="width:100%; border-collapse:collapse; font-size:12px; table-layout:fixed;" border="1">
-    <tr style="background:#f4f4f4;">
+    <tr style="background:rgba(0,229,255,0.16); color:#ffd54f;">
     <th style="padding:8px 2px; text-align:center; width:22%;">तारीख</th>
-    <th style="padding:8px 2px; color:blue; text-align:center; width:24%;">जमा (+)</th>
-    <th style="padding:8px 2px; color:red; text-align:center; width:24%;">निकासी (-)</th>
+    <th style="padding:8px 2px; color:#64b5f6; text-align:center; width:24%;">जमा (+)</th>
+    <th style="padding:8px 2px; color:#ff8a80; text-align:center; width:24%;">निकासी (-)</th>
     <th style="padding:8px 2px; text-align:center; width:30%;">कुल शेष</th>
     </tr>`;
 
@@ -1360,9 +1770,9 @@ function showDailyReport() {
 
         html += `<tr>
         <td style="padding:8px 2px; text-align:center; word-break:break-all;">${d.split('-').reverse().join('-')}</td>
-        <td style="padding:8px 2px; text-align:center; color:blue; word-break:break-all;">${formatMoney(cr)}</td>
-        <td style="padding:8px 2px; text-align:center; color:red; word-break:break-all;">${formatMoney(db)}</td>
-        <td style="padding:8px 2px; text-align:center; font-weight:bold; word-break:break-all;">${formatMoney(runningBalance)}</td>
+        <td style="padding:8px 2px; text-align:center; color:#64b5f6; word-break:break-all;">${formatMoney(cr)}</td>
+        <td style="padding:8px 2px; text-align:center; color:#ff8a80; word-break:break-all;">${formatMoney(db)}</td>
+        <td style="padding:8px 2px; text-align:center; font-weight:bold; color:#69f0ae; word-break:break-all;">${formatMoney(runningBalance)}</td>
         </tr>`;
 
         runningBalance -= cr;
@@ -1372,13 +1782,13 @@ function showDailyReport() {
     html += `</table></div>`;
     document.getElementById("previewContent").innerHTML = html;
     document.getElementById("printPreviewModal").style.display = "block";
+    triggerOpenAnimation(document.getElementById("previewContent"), 0.42);
 }
 
 function editEntry(id) {
   const entry = allData[id];
   if(!entry) return;
 
-  // Snapshot old entry state before any modification
   const oldEntry = {
     date: entry.date || "",
     desc: entry.desc || "",
@@ -1389,7 +1799,10 @@ function editEntry(id) {
     village: entry.village || ""
   };
 
-  document.getElementById("popupForm").style.display = "flex";
+  const popup = document.getElementById("popupForm");
+  const stage = popup.querySelector(".holo-projector-stage");
+  popup.style.display = "flex";
+  triggerProjectorOpen(stage);
   document.getElementById("popupTitle").innerText = "एंट्री सुधारें";
   document.getElementById("date").value = oldEntry.date;
   
@@ -1468,7 +1881,6 @@ function editEntry(id) {
         });
     } catch(err) { console.log("Logging runtime catch exception handled:", err); }
 
-    // If customer name/village was changed to a different customer, remove from old App-1 customer & push to new App-1 customer
     if (oldFirstAppId && oldFirstAppId !== newFirstAppId) {
       syncDeleteToFirstApp(oldEntry.desc, oldEntry, id, oldFirstAppId);
       db.ref(`${currentPath}/${id}`).update(updated).then(() => {
@@ -1488,7 +1900,6 @@ function editEntry(id) {
         let matchedFirstAppKey = null;
 
         if (snap.exists()) {
-          // 1. Exact unique app2Id match so double entries on the same date never overwrite each other
           snap.forEach(accountNode => {
             const accId = accountNode.key;
             accountNode.forEach(child => {
@@ -1500,7 +1911,6 @@ function editEntry(id) {
             });
           });
 
-          // 2. Exact timestamp match
           if (!matchedFirstAppKey && oldEntry.timestamp) {
             snap.forEach(accountNode => {
               const accId = accountNode.key;
@@ -1521,7 +1931,6 @@ function editEntry(id) {
             });
           }
 
-          // 3. Fallback for legacy entries without app2Id/timestamp: match date + source + exact old amount
           if (!matchedFirstAppKey) {
             snap.forEach(accountNode => {
               const accId = accountNode.key;
@@ -1647,11 +2056,11 @@ function forgotPin() {
 function openCustomPreview() {
   const title = document.getElementById("ledgerTitle").innerText;
   const rows = document.querySelectorAll("#ledgerTable tbody tr");
-  let html = `<div style="padding:20px; font-family: sans-serif;">
-    <h1 style="text-align:center; margin:0; color:#512da8;">SAINI TRADING COMPANY</h1>
-    <h3 style="text-align:center; margin:5px 0 20px 0;">(${title})</h3>
+  let html = `<div style="padding:20px; font-family: sans-serif; background:#071d2c; color:#e8fbff;">
+    <h1 style="text-align:center; margin:0; color:#7ef9ff;">SAINI TRADING COMPANY</h1>
+    <h3 style="text-align:center; margin:5px 0 20px 0; color:#ffd54f;">(${title})</h3>
     <table style="width:100%; table-layout:fixed; border-collapse:collapse; font-size:14px;" border="1">
-      <tr style="background:#f2f2f2;">
+      <tr style="background:rgba(0,229,255,0.16); color:#ffd54f;">
         <th style="padding:10px;">तारीख</th>
         <th style="padding:10px; text-align:left;">विवरण</th>
         <th style="padding:10px;">Credit</th>
@@ -1662,13 +2071,14 @@ function openCustomPreview() {
     html += `<tr>
       <td style="padding:8px; text-align:center;">${c[0].innerText.replace('\n', ' ')}</td>
       <td style="padding:8px;">${c[1].innerText}</td>
-      <td style="padding:8px; text-align:center; color:blue;">${c[2].innerHTML}</td>
-      <td style="padding:8px; text-align:center; color:red;">${c[3].innerHTML}</td>
+      <td style="padding:8px; text-align:center; color:#64b5f6;">${c[2].innerHTML}</td>
+      <td style="padding:8px; text-align:center; color:#ff8a80;">${c[3].innerHTML}</td>
     </tr>`;
   });
   html += `</table></div>`;
   document.getElementById("previewContent").innerHTML = html;
   document.getElementById("printPreviewModal").style.display = "block";
+  triggerOpenAnimation(document.getElementById("previewContent"), 0.42);
 }
 
 function openCombinedLedger(){
@@ -1692,17 +2102,17 @@ function openCombinedLedger(){
 
 function renderCombinedShell(data){
     let html = `
-    <div style="padding:20px; font-family:sans-serif; background:white;">
-        <h1 style="text-align:center; margin:0; color:#512da8;">SAINI TRADING COMPANY</h1>
-        <h3 style="text-align:center; margin:5px 0 20px 0;">(Combined Ledger)</h3>
+    <div style="padding:20px; font-family:sans-serif; background:#071d2c; color:#e8fbff;">
+        <h1 style="text-align:center; margin:0; color:#7ef9ff;">SAINI TRADING COMPANY</h1>
+        <h3 style="text-align:center; margin:5px 0 20px 0; color:#ffd54f;">(Combined Ledger)</h3>
         
         <div class="no-print">
-          <input type="text" id="combinedSearchInput" placeholder="नाम खोजें..." style="width:100%;padding:12px;margin-bottom:15px;border:1px solid #ccc;border-radius:10px;font-size:16px;">
+          <input type="text" id="combinedSearchInput" placeholder="नाम खोजें..." style="width:100%;padding:12px;margin-bottom:15px;border:1.5px solid rgba(0,245,255,0.45);border-radius:10px;font-size:16px;background:rgba(4,17,27,0.9);color:#e8fbff;">
           <div style="display:flex; gap:10px; margin-bottom:10px;">
             <input type="date" id="combinedFromDate" style="flex:1; padding:10px;">
             <input type="date" id="combinedToDate" style="flex:1; padding:10px;">
           </div>
-          <div id="combinedTotals" style="margin-bottom:10px; font-weight:bold;"></div>
+          <div id="combinedTotals" style="margin-bottom:10px; font-weight:bold; color:#7ef9ff;"></div>
         </div>
         
         <div id="combinedSummaryArea"></div>
@@ -1710,7 +2120,7 @@ function renderCombinedShell(data){
         <div class="combined-scroll-wrapper">
             <table class="combined-table" border="1">
                 <thead>
-                    <tr style="background:#f2f2f2;">
+                    <tr style="background:rgba(0,229,255,0.16); color:#ffd54f;">
                         <th>तारीख</th>
                         <th>विवरण</th>
                         <th>Type</th>
@@ -1725,6 +2135,7 @@ function renderCombinedShell(data){
 
     document.getElementById("previewContent").innerHTML = html;
     document.getElementById("printPreviewModal").style.display = "block";
+    triggerOpenAnimation(document.getElementById("previewContent"), 0.42);
 
     const input = document.getElementById("combinedSearchInput");
     input.addEventListener("input", (e) => {
@@ -1742,7 +2153,6 @@ function renderCombinedShell(data){
     });
 }
 
-// UPDATED: Combined ledger view rows modified to formatMoneyWithUnit so Hindi unit appears below number
 function updateCombinedTable(data, query){
     const q = query.toLowerCase().trim();
     const tbody = document.getElementById("combinedTableBody");
@@ -1775,10 +2185,10 @@ function updateCombinedTable(data, query){
 
             filteredHtml += `<tr>
                 <td style="text-align:center; font-size:11px;">${formatDate(e.date).replace('\n', ' ')}</td>
-                <td style="font-weight:bold; color:#333; text-align:left;">${e.desc}</td>
+                <td style="font-weight:bold; color:#7ef9ff; text-align:left;">${e.desc}</td>
                 <td style="text-align:center;">${e.type}</td>
-                <td style="color:blue;text-align:center;">${formatMoneyWithUnit(e.credit)}</td>
-                <td style="color:red;text-align:center;">${formatMoneyWithUnit(e.debit)}</td>
+                <td style="color:#64b5f6;text-align:center;">${formatMoneyWithUnit(e.credit)}</td>
+                <td style="color:#ff8a80;text-align:center;">${formatMoneyWithUnit(e.debit)}</td>
             </tr>`;
         }
     });
@@ -1789,13 +2199,13 @@ function updateCombinedTable(data, query){
     if (q !== "") {
         const finalBal = (bankCr + khCr) - (bankDb + khDb);
         summaryArea.innerHTML = `
-        <div class="summary-container" style="border:1px solid #ddd; padding:10px; margin-bottom:15px; border-radius:8px;">
-            <div style="font-size:14px; font-weight:bold; border-bottom:1px solid #eee; margin-bottom:5px;">Customer: ${query}</div>
+        <div class="summary-container" style="border:1.5px solid rgba(0,245,255,0.5); padding:10px; margin-bottom:15px; border-radius:8px;">
+            <div style="font-size:14px; font-weight:bold; border-bottom:1px solid rgba(0,229,255,0.25); margin-bottom:5px; color:#ffd54f;">Customer: ${query}</div>
             <div class="summary-row" style="display:flex; justify-content:space-between; font-size:12px;">
                 <span>Bank: Cr ${formatMoney(bankCr)} / Db ${formatMoney(bankDb)}</span>
                 <span>Kharch: Cr ${formatMoney(khCr)} / Db ${formatMoney(khDb)}</span>
             </div>
-            <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #ccc; font-weight:bold; font-size:16px; color:var(--success); text-align:right;">
+            <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,229,255,0.3); font-weight:bold; font-size:16px; color:#69f0ae; text-align:right;">
                 Balance: ₹${formatMoney(finalBal)}
             </div>
         </div>`;
@@ -1837,37 +2247,37 @@ function renderSyncReportShell() {
   });
 
   let shellHtml = `
-  <div style="padding:15px; font-family:sans-serif; background:white;">
-    <h1 style="text-align:center; margin:0; color:#512da8; font-size:22px;">SAINI TRADING COMPANY</h1>
-    <h3 style="text-align:center; margin:5px 0 20px 0; font-size:16px;">📊 App-2 to App-1 Sync Data Report</h3>
+  <div style="padding:15px; font-family:sans-serif; background:#071d2c; color:#e8fbff;">
+    <h1 style="text-align:center; margin:0; color:#7ef9ff; font-size:22px;">SAINI TRADING COMPANY</h1>
+    <h3 style="text-align:center; margin:5px 0 20px 0; font-size:16px; color:#ffd54f;">📊 App-2 to App-1 Sync Data Report</h3>
     
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:15px;">
-      <div style="background:#e8f5e9; padding:10px; border-radius:10px; text-align:center; border:1px solid #a5d6a7;">
-        <div style="font-size:11px; color:#2e7d32; font-weight:bold;">Sent Records (App-1)</div>
-        <div style="font-size:20px; font-weight:800; color:#1b5e20;">${syncedCount}</div>
+      <div style="background:rgba(0,230,118,0.14); padding:10px; border-radius:10px; text-align:center; border:1px solid rgba(105,240,174,0.45);">
+        <div style="font-size:11px; color:#69f0ae; font-weight:bold;">Sent Records (App-1)</div>
+        <div style="font-size:20px; font-weight:800; color:#69f0ae;">${syncedCount}</div>
       </div>
-      <div style="background:#ffebee; padding:10px; border-radius:10px; text-align:center; border:1px solid #ffcdd2;">
-        <div style="font-size:11px; color:#c62828; font-weight:bold;">Pending Records (Not Sent)</div>
-        <div style="font-size:20px; font-weight:800; color:#b71c1c;">${pendingCount}</div>
+      <div style="background:rgba(255,82,82,0.14); padding:10px; border-radius:10px; text-align:center; border:1px solid rgba(255,138,128,0.45);">
+        <div style="font-size:11px; color:#ff8a80; font-weight:bold;">Pending Records (Not Sent)</div>
+        <div style="font-size:20px; font-weight:800; color:#ff8a80;">${pendingCount}</div>
       </div>
     </div>
 
-    <div class="no-print" style="margin-bottom:15px; background:#f5f5f5; padding:8px; border-radius:12px;">
-      <select id="syncStateFilter" style="margin:0; padding:12px; width:100%; border:1px solid #ccc; border-radius:10px; font-size:15px;" onchange="filterSyncTableBody()">
+    <div class="no-print" style="margin-bottom:15px; background:rgba(4,17,27,0.85); border:1px solid rgba(0,229,255,0.3); padding:8px; border-radius:12px;">
+      <select id="syncStateFilter" style="margin:0; padding:12px; width:100%; border:1px solid rgba(0,245,255,0.45); border-radius:10px; font-size:15px;" onchange="filterSyncTableBody()">
         <option value="all">🔍 सभी ENTRY देखें (All Data)</option>
         <option value="sent">✅ केवल Sent (App-1 Added) देखें</option>
         <option value="pending">❌ केवल Pending (Not Sent) देखें</option>
       </select>
     </div>
     
-    <div style="background:#fffde7; padding:10px; border-radius:8px; font-size:12px; margin-bottom:15px; color:#f57f17; border:1px solid #fff59d; font-weight:bold; line-height:1.4;">
+    <div style="background:rgba(255,213,79,0.12); padding:10px; border-radius:8px; font-size:12px; margin-bottom:15px; color:#ffd54f; border:1px solid rgba(255,213,79,0.45); font-weight:bold; line-height:1.4;">
       💡 Note: Jo entries "Pending" dikha rahi hain, unka naam App-1 ke "गाँव प्रबंधन / ग्राहक सूची" ke clear master registration name se bilkul exact match hona chahiye tabhi auto send hota hai.
     </div>
 
-    <div class="combined-scroll-wrapper" style="max-height:55vh; overflow-y:auto; border:1px solid #ddd; border-radius:8px;">
+    <div class="combined-scroll-wrapper" style="max-height:55vh; overflow-y:auto; border:1px solid rgba(0,229,255,0.35); border-radius:8px;">
       <table class="sync-report-table" border="1">
         <thead>
-          <tr style="background:#f2f2f2; color:#512da8;">
+          <tr style="background:rgba(0,229,255,0.16); color:#ffd54f;">
             <th>तारीख</th>
             <th style="text-align:left;">विवरण (नाम)</th>
             <th>खाता Type</th>
@@ -1883,11 +2293,11 @@ function renderSyncReportShell() {
 
   document.getElementById("previewContent").innerHTML = shellHtml;
   document.getElementById("printPreviewModal").style.display = "block";
+  triggerOpenAnimation(document.getElementById("previewContent"), 0.42);
   
   filterSyncTableBody();
 }
 
-// UPDATED: Sync Cross-report entries modified to formatMoney for uniform decimal view
 function filterSyncTableBody() {
   const filterVal = document.getElementById("syncStateFilter").value;
   const tbody = document.getElementById("syncReportTableBody");
@@ -1902,8 +2312,8 @@ function filterSyncTableBody() {
     if (filterVal === "pending" && isSynced) return;
     
     const statusLabel = isSynced 
-      ? `<span style="color: #4caf50; font-weight: bold; font-size:11px;"><i class="fas fa-check-circle"></i> Sent<br>(App 1)</span>` 
-      : `<span style="color: #f44336; font-weight: bold; font-size:11px;"><i class="fas fa-exclamation-triangle"></i> Pending</span>`;
+      ? `<span style="color: #69f0ae; font-weight: bold; font-size:11px;"><i class="fas fa-check-circle"></i> Sent<br>(App 1)</span>` 
+      : `<span style="color: #ff8a80; font-weight: bold; font-size:11px;"><i class="fas fa-exclamation-triangle"></i> Pending</span>`;
       
     let displayName = e.desc;
     let subtitleVillage = e.village || "";
@@ -1923,21 +2333,23 @@ function filterSyncTableBody() {
     rowsHtml += `<tr>
       <td>${formatDate(e.date)}</td>
       <td style="text-align:left;">
-         <div style="font-weight:bold;">${displayName}</div>
-         ${subtitleVillage ? `<div style="font-size:11px; color:#555; font-style:italic; font-weight:normal; margin-top:2px;">${subtitleVillage}</div>` : ''}
+         <div style="font-weight:bold; color:#7ef9ff;">${displayName}</div>
+         ${subtitleVillage ? `<div style="font-size:11px; color:#b2ebf2; font-style:italic; font-weight:normal; margin-top:2px;">${subtitleVillage}</div>` : ''}
       </td>
       <td>${e.type === 'Bank' ? 'Bank' : 'Kharch'}</td>
-      <td style="color:blue;">${e.credit > 0 ? '₹'+formatMoney(e.credit) : '-'}</td>
-      <td style="color:red;">${e.debit > 0 ? '₹'+formatMoney(e.debit) : '-'}</td>
+      <td style="color:#64b5f6;">${e.credit > 0 ? '₹'+formatMoney(e.credit) : '-'}</td>
+      <td style="color:#ff8a80;">${e.debit > 0 ? '₹'+formatMoney(e.debit) : '-'}</td>
       <td>${statusLabel}</td>
     </tr>`;
   });
   
-  tbody.innerHTML = rowsHtml || `<tr><td colspan="6" style="text-align:center; padding:20px; color:red; font-weight:bold;">चुने हुए फ़िल्टर के लिए कोई रिकॉर्ड नहीं मिला</td></tr>`;
+  tbody.innerHTML = rowsHtml || `<tr><td colspan="6" style="text-align:center; padding:20px; color:#ff8a80; font-weight:bold;">चुने हुए फ़िल्टर के लिए कोई रिकॉर्ड नहीं मिला</td></tr>`;
 }
 
 function openAuditLogScreen() {
-    document.getElementById("auditLogScreen").style.display = "block";
+    const screen = document.getElementById("auditLogScreen");
+    screen.style.display = "block";
+    triggerOpenAnimation(screen, 0.42);
     renderSystemAuditLogs();
 }
 
@@ -1947,7 +2359,7 @@ function closeAuditLogScreen() {
 
 function renderSystemAuditLogs() {
     const container = document.getElementById("auditLogContent");
-    container.innerHTML = "<p style='text-align:center; padding:20px;'>Logs लोड हो रहे हैं, कृपया प्रतीक्षा करें...</p>";
+    container.innerHTML = "<p style='text-align:center; padding:20px; color:#9ceeff;'>Logs लोड हो रहे हैं, कृपया प्रतीक्षा करें...</p>";
 
     let totalLogsArr = [];
     
@@ -1960,7 +2372,7 @@ function renderSystemAuditLogs() {
             Object.keys(kharchLogs).forEach(k => { totalLogsArr.push({ id: k, ...kharchLogs[k] }); });
             
             if(totalLogsArr.length === 0) {
-                container.innerHTML = "<p style='text-align:center; padding:20px; color:#666;'>कोई भी मॉडificacion या डिलीट लॉग उपलब्ध नहीं है।</p>";
+                container.innerHTML = "<p style='text-align:center; padding:20px; color:#9ceeff;'>कोई भी मॉडिफिकेशन या डिलीट लॉग उपलब्ध नहीं है।</p>";
                 return;
             }
 
@@ -1977,9 +2389,9 @@ function renderSystemAuditLogs() {
                     <div class="audit-meta">
                         <div>
                             <span class="audit-badge ${badgeClass}">${log.type || "LOG"}</span>
-                            <span style="margin-left: 6px; font-weight: bold; color: #512da8;">[${pathLabel}]</span>
+                            <span style="margin-left: 6px; font-weight: bold; color: #7ef9ff;">[${pathLabel}]</span>
                         </div>
-                        <span style="font-weight:bold; color:#475569;">🕒 ${log.logTime || ""}</span>
+                        <span style="font-weight:bold; color:#ffd54f;">🕒 ${log.logTime || ""}</span>
                     </div>
                     <div class="audit-box">
                         <div class="audit-side">
@@ -1995,7 +2407,7 @@ function renderSystemAuditLogs() {
                             <div class="audit-title color-new"><i class="fas fa-check-circle"></i> बाद में (After Data)</div>
                             <div style="line-height:1.5;">
                                 ${log.type === "DELETED" ? `
-                                    <b style="color:var(--danger); display:inline-block; margin-top:10px;"><i class="fas fa-trash-alt"></i> एंट्री सिस्टम से डिलीट कर दी गई है।</b>
+                                    <b style="color:#ff8a80; display:inline-block; margin-top:10px;"><i class="fas fa-trash-alt"></i> एंट्री सिस्टम से डिलीट कर दी गई है।</b>
                                 ` : `
                                     <b>तारीख:</b> ${log.after?.date || ""}<br>
                                     <b>विवरण:</b> ${log.after?.desc || ""}<br>
@@ -2016,7 +2428,7 @@ function renderSystemAuditLogs() {
 function clearSystemAuditLogs() {
     const masterPass = prompt("सभी सुरक्षा लॉग्स को हमेशा के लिए मिटाने के लिए Master Password दर्ज करें:");
     if (masterPass === MASTER_PASSWORD) {
-        if (confirm("क्या आप वाकई सभी मॉडिफिकेशन yards डिलीट लॉग्स को डिलीट करना चाहते हैं? इसे वापस नहीं लाया जा सकता!")) {
+        if (confirm("क्या आप वाकई सभी मॉडिफिकेशन या डिलीट लॉग्स को डिलीट करना चाहते हैं? इसे वापस नहीं लाया जा सकता!")) {
             Promise.all([
                 db.ref("bankKhata/history_logs").remove(),
                 db.ref("kharchKhata/history_logs").remove()
@@ -2072,35 +2484,34 @@ function openBankPaymentTracker() {
   });
 }
 
-// UPDATED: Bank Payment Tracker table entries and totals also set to full decimal formatMoney
 function renderBankTrackerUI(trackingList) {
   let html = `
-  <div style="padding:15px; font-family:sans-serif; background:white;">
-    <h1 style="text-align:center; margin:0; color:#512da8; font-size:22px;">SAINI TRADING COMPANY</h1>
-    <h3 style="text-align:center; margin:5px 0 20px 0; font-size:16px;">💳 Bank Payment Tracking System</h3>
+  <div style="padding:15px; font-family:sans-serif; background:#071d2c; color:#e8fbff;">
+    <h1 style="text-align:center; margin:0; color:#7ef9ff; font-size:22px;">SAINI TRADING COMPANY</h1>
+    <h3 style="text-align:center; margin:5px 0 20px 0; font-size:16px; color:#ffd54f;">💳 Bank Payment Tracking System</h3>
     
-    <div class="no-print" style="margin-bottom:15px; background:#f5f5f5; padding:10px; border-radius:12px; display: flex; flex-direction: column; gap: 8px;">
-      <input type="text" id="bankTrackerSearch" placeholder="🔍 व्यक्ति का नाम खोजें..." style="width:100%; padding:12px; border:1px solid #ccc; border-radius:10px; font-size:15px; margin:0;">
+    <div class="no-print" style="margin-bottom:15px; background:rgba(4,17,27,0.85); border:1px solid rgba(0,229,255,0.3); padding:10px; border-radius:12px; display: flex; flex-direction: column; gap: 8px;">
+      <input type="text" id="bankTrackerSearch" placeholder="🔍 व्यक्ति का नाम खोजें..." style="width:100%; padding:12px; border:1.5px solid rgba(0,245,255,0.45); border-radius:10px; font-size:15px; margin:0;">
       
       <div style="display: flex; gap: 8px; width: 100%;">
         <div style="flex: 1;">
-          <label style="font-size: 11px; font-weight: bold; color: #666; display: block; margin-left: 2px;">From Date</label>
-          <input type="date" id="trackerFromDate" style="padding:10px; font-size:13px; margin:2px 0 0 0; border:1px solid #ccc; border-radius:10px;">
+          <label style="font-size: 11px; font-weight: bold; color: #9ceeff; display: block; margin-left: 2px;">From Date</label>
+          <input type="date" id="trackerFromDate" style="padding:10px; font-size:13px; margin:2px 0 0 0; border:1.5px solid rgba(0,245,255,0.45); border-radius:10px;">
         </div>
         <div style="flex: 1;">
-          <label style="font-size: 11px; font-weight: bold; color: #666; display: block; margin-left: 2px;">To Date</label>
-          <input type="date" id="trackerToDate" style="padding:10px; font-size:13px; margin:2px 0 0 0; border:1px solid #ccc; border-radius:10px;">
+          <label style="font-size: 11px; font-weight: bold; color: #9ceeff; display: block; margin-left: 2px;">To Date</label>
+          <input type="date" id="trackerToDate" style="padding:10px; font-size:13px; margin:2px 0 0 0; border:1.5px solid rgba(0,245,255,0.45); border-radius:10px;">
         </div>
       </div>
 
       <div style="display: flex; gap: 8px; width: 100%;">
-        <select id="accountTypeFilter" style="flex: 1; padding:12px; border:1px solid #ccc; border-radius:10px; font-size:14px; margin:0;">
+        <select id="accountTypeFilter" style="flex: 1; padding:12px; border:1.5px solid rgba(0,245,255,0.45); border-radius:10px; font-size:14px; margin:0;">
           <option value="all">📊 All Records (Dono Combined Dekhein)</option>
           <option value="bank">🏦 Only Bank Accounts (Sirf Bank Tracking)</option>
           <option value="cash">🧾 Only Cash/Kharch (Sirf Cash Flow)</option>
         </select>
 
-        <select id="statusFilter" style="flex: 1; padding:12px; border:1px solid #ccc; border-radius:10px; font-size:14px; margin:0;">
+        <select id="statusFilter" style="flex: 1; padding:12px; border:1.5px solid rgba(0,245,255,0.45); border-radius:10px; font-size:14px; margin:0;">
           <option value="all">🔍 All Status (सभी एंट्री)</option>
           <option value="pending">❌ Pending Entries</option>
           <option value="advance">📥 Advance Entries</option>
@@ -2120,11 +2531,11 @@ function renderBankTrackerUI(trackingList) {
       </div>
       <div>
         <span>बैलेंस</span>
-        <b id="trackerNetBalance" style="color: #aeffae;">₹0.00</b>
+        <b id="trackerNetBalance" style="color: #69f0ae;">₹0.00</b>
       </div>
     </div>
 
-    <div class="combined-scroll-wrapper" style="max-height:43vh; overflow-y:auto; border:1px solid #ddd; border-radius:8px;">
+    <div class="combined-scroll-wrapper" style="max-height:43vh; overflow-y:auto; border:1px solid rgba(0,229,255,0.35); border-radius:8px;">
       <table class="bank-track-table" border="1">
         <thead>
           <tr>
@@ -2142,6 +2553,7 @@ function renderBankTrackerUI(trackingList) {
 
   document.getElementById("previewContent").innerHTML = html;
   document.getElementById("printPreviewModal").style.display = "block";
+  triggerOpenAnimation(document.getElementById("previewContent"), 0.42);
 
   const filterTrackerTable = () => {
     const query = document.getElementById("bankTrackerSearch").value.trim().toLowerCase();
@@ -2189,21 +2601,21 @@ function renderBankTrackerUI(trackingList) {
 
       rowsHtml += `<tr>
         <td style="text-align:left; font-weight:bold; line-height:1.2;">
-          <div>${item.name}</div>
-          <div style="font-size:9px; color:#777; font-weight:normal; margin-top:3px; font-style:italic;">
+          <div style="color:#7ef9ff;">${item.name}</div>
+          <div style="font-size:9px; color:#9ceeff; font-weight:normal; margin-top:3px; font-style:italic;">
             📅 ${formattedDateText}
           </div>
         </td>
-        <td style="color:blue;">₹${formatMoney(crToDisplay)}</td>
-        <td style="color:red;">₹${formatMoney(dbToDisplay)}</td>
-        <td style="font-weight:bold; color:${netPending > 0 ? '#d32f2f' : (netPending < 0 ? '#0d47a1' : '#2e7d32')}">
+        <td style="color:#64b5f6;">₹${formatMoney(crToDisplay)}</td>
+        <td style="color:#ff8a80;">₹${formatMoney(dbToDisplay)}</td>
+        <td style="font-weight:bold; color:${netPending > 0 ? '#ff8a80' : (netPending < 0 ? '#84ffff' : '#69f0ae')}">
           ₹${formatMoney(Math.abs(netPending))}
         </td>
         <td>${statusBadge}</td>
       </tr>`;
     });
 
-    tbody.innerHTML = rowsHtml || `<tr><td colspan="5" style="text-align:center; padding:15px; color:red; font-weight:bold;">कोई रिकॉर्ड नहीं मिला</td></tr>`;
+    tbody.innerHTML = rowsHtml || `<tr><td colspan="5" style="text-align:center; padding:15px; color:#ff8a80; font-weight:bold;">कोई रिकॉर्ड नहीं मिला</td></tr>`;
     
     document.getElementById("trackerTotalCredit").innerText = "₹" + formatMoney(calculatedCreditTotal);
     document.getElementById("trackerTotalDebit").innerText = "₹" + formatMoney(calculatedDebitTotal);
@@ -2215,7 +2627,7 @@ function renderBankTrackerUI(trackingList) {
     if (netFinalBalance < 0) {
         balanceNode.style.color = "#ff8a80"; 
     } else {
-        balanceNode.style.color = "#aeffae"; 
+        balanceNode.style.color = "#69f0ae"; 
     }
   };
 
@@ -2267,11 +2679,11 @@ document.addEventListener("backbutton", function (e) {
     <button onclick="window.print()" style="background:#2196f3; color:white; padding:10px 20px;">🖨️ प्रिंट निकालें</button>
   </div>
   <div style="display:flex; justify-content:center; padding:10px;">
-   <div id="previewContent" style="background:white; box-shadow:0 0 50px rgba(0,0,0,0.5); width:100%; max-width:800px; transform-origin:top center; overflow:hidden;"></div>
+   <div id="previewContent" style="background:#071d2c; color:#e8fbff; border:1.5px solid rgba(0,245,255,0.5); box-shadow:0 0 50px rgba(0,229,255,0.28); width:100%; max-width:800px; transform-origin:top center; overflow:hidden;"></div>
   </div>
 </div>
 
-<div style="position:fixed; bottom:10px; left:0; width:100%; text-align:center; font-size:12px; color:#666;">
+<div style="position:fixed; bottom:10px; left:0; width:100%; text-align:center; font-size:12px; color:#9ceeff; z-index:2; pointer-events:none; animation: holoTextGlow 3s ease-in-out infinite;">
 App Created by MANISH SAINI DHANANI 
 </div>
 </body>
